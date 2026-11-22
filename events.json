@@ -1,5 +1,5 @@
 {
-  "maj": "2026-11-15",
+  "maj": "2026-11-22",
   "evenements": [
     {
       "debut": "2026-10-27",
@@ -74,24 +74,6 @@
       "pays": "QA"
     },
     {
-      "debut": "2026-11-17",
-      "fin": "2026-11-19",
-      "lieu": "The St. Regis Doha, West Bay",
-      "titre": {
-        "fr": "Doha Fashion Show – Saison IV",
-        "en": "Doha Fashion Show Season IV",
-        "ar": "عرض أزياء الدوحة – الموسم الرابع"
-      },
-      "desc": {
-        "fr": "4e édition du défilé de Doha, en petit comité (environ 300 invités).",
-        "en": "Fourth edition of the Doha runway show, an intimate event for about 300 guests.",
-        "ar": "النسخة الرابعة من عرض أزياء الدوحة، جو خاص وحوالي ٣٠٠ ضيف بس."
-      },
-      "type": "mode",
-      "lien": "https://www.qatarliving.com/en/article/doha-fashion-show-season-iv-date-venue-visitor-info",
-      "pays": "QA"
-    },
-    {
       "pays": "BH",
       "debut": "2026-11-24",
       "fin": "2026-11-28",
@@ -128,24 +110,6 @@
       "pays": "QA"
     },
     {
-      "pays": "AE",
-      "debut": "2026-12-04",
-      "fin": "2027-01-17",
-      "lieu": "Dubaï",
-      "titre": {
-        "fr": "Dubai Shopping Festival",
-        "en": "Dubai Shopping Festival",
-        "ar": "مهرجان دبي للتسوق"
-      },
-      "desc": {
-        "fr": "32e édition : grandes promotions mode et beauté dans les centres commerciaux de Dubaï.",
-        "en": "32nd edition: big fashion and beauty sales across Dubai's malls.",
-        "ar": "النسخة ٣٢: تخفيضات كبيرة على الموضة والجمال في مولات دبي."
-      },
-      "type": "shopping",
-      "lien": "https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17"
-    },
-    {
       "debut": "2026-12-14",
       "fin": "2026-12-16",
       "lieu": "DECC",
@@ -161,6 +125,42 @@
       },
       "type": "beaute",
       "lien": "https://www.decc.qa/decc_events/qatar-beauty-and-wellcare-2026/",
+      "pays": "QA"
+    },
+    {
+      "debut": "2027-01-30",
+      "fin": "2027-01-31",
+      "lieu": "Doha",
+      "titre": {
+        "fr": "Doha Fashion Show – Édition mariée",
+        "en": "Doha Fashion Show – Bridal Edition",
+        "ar": "عرض أزياء الدوحة – نسخة العرايس"
+      },
+      "desc": {
+        "fr": "Défilé consacré aux robes de mariée et tenues de fête.",
+        "en": "A runway show dedicated to bridal gowns and occasion wear.",
+        "ar": "عرض أزياء خاص بفساتين العرايس ولبس المناسبات."
+      },
+      "type": "mode",
+      "lien": "https://dohafashionshow.com/",
+      "pays": "QA"
+    },
+    {
+      "debut": "2027-03-25",
+      "fin": "2027-04-03",
+      "lieu": "DECC",
+      "titre": {
+        "fr": "Qatar Perfume & Oud Exhibition",
+        "en": "Qatar Perfume & Oud Exhibition",
+        "ar": "معرض قطر للعطور والعود"
+      },
+      "desc": {
+        "fr": "Salon des parfums arabes et du oud, avec maisons locales et du Golfe.",
+        "en": "A show of Arabian perfumes and oud from local and Gulf houses.",
+        "ar": "معرض العطور العربية والعود، فيه دور عطور من قطر والخليج."
+      },
+      "type": "beaute",
+      "lien": "https://www.decc.qa/whats-on/",
       "pays": "QA"
     },
     {
