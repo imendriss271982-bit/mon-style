@@ -176,12 +176,12 @@ button.card:active,.hr-card:active,.hz-acts button:active,.tw-row:active,.ac-duo
   transition:transform var(--ms-d1) var(--ms-ease),box-shadow var(--ms-d2) var(--ms-ease),background var(--ms-d2),color var(--ms-d2)}
 .pk button:active,.fchips button:active,.vf-chips button:active,.av-chips button:active,.ch-sug button:active,.occ-b:active,.zf-nav-in button:active,.zf-ctx button:active{transform:scale(.95)}
 .pk button[aria-pressed="true"],.fchips button[aria-pressed="true"],.vf-chips button[aria-pressed="true"],.av-chips button[aria-pressed="true"],.occ-b[aria-pressed="true"],.zf-ctx button[aria-pressed="true"],.zf-nav-in button[aria-current],.zf-nav-in button[aria-pressed="true"],.zf-nav-in button.on{
-  background:linear-gradient(180deg,#C9A464 0%,#9A7638 100%)!important;color:#FFFFFF!important;font-weight:500;
+  background:var(--dd-bouton-bordeaux)!important;color:#FFFFFF!important;font-weight:500;
   box-shadow:inset 0 1px 0 rgba(255,245,220,.75),0 0 0 1px rgba(122,91,38,.6),0 6px 14px -6px rgba(94,69,32,.55)!important;text-shadow:0 1px 1px rgba(60,40,10,.3)}
 /* Onglets segmentés (Contact, Diva quotidien / mariée) */
 .ct-tabs{padding:4px;background:rgba(255,255,255,.7)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--ms-line),var(--ms-e1)!important;border-radius:var(--ms-r-pill)}
 .ct-tabs button{transition:background var(--ms-d2) var(--ms-ease),color var(--ms-d2)}
-.ct-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#C9A464 0%,#9A7638 100%)!important;box-shadow:inset 0 1px 0 rgba(255,245,220,.7),0 4px 10px -4px rgba(94,69,32,.5)}
+.ct-tabs button[aria-selected="true"]{background:var(--dd-bouton-bordeaux)!important;box-shadow:inset 0 1px 0 rgba(255,245,220,.7),0 4px 10px -4px rgba(94,69,32,.5)}
 /* Grandes options (questionnaires) */
 .opt{border:0!important;border-radius:var(--ms-r-md)!important;background:var(--ms-card)!important;box-shadow:0 0 0 1px var(--ms-line),var(--ms-e1)!important;transition:box-shadow var(--ms-d2) var(--ms-ease),transform var(--ms-d1) var(--ms-ease)}
 .opt[aria-pressed="true"]{box-shadow:0 0 0 1.5px var(--ms-champ-3),0 0 0 5px rgba(201,164,100,.16),var(--ms-e2)!important;background:linear-gradient(180deg,#FFFDF8,#FBF3E4)!important}
@@ -331,3 +331,48 @@ nav.dock button[aria-current="page"]::after{background:var(--dd-or)!important}
 nav.dock .mj-bd,.mj-bd{background:var(--dd-noir)!important}
 .ev-d{background:var(--dd-noir)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 14px -6px rgba(28,23,20,.5)!important}
 .ev-d,.ev-d b,.ev-d small{color:var(--dd-nacre)!important}
+
+/* ---------- v232. BORDEAUX (maquette d'Imen, 27 novembre 2026 : « où est le bordeaux ? ») ----------
+   Remplace la règle v223 « pas de bordeaux ». Bordeaux = accent : logo DIVA, titre « Diva », boutons
+   principaux (TOUTES les pages, via --goldg / --ms-btn), cœur, liens d'action, onglet actif, pastilles,
+   rubans de soie sur l'accueil et l'écran d'ouverture. L'or reste pour les sur-titres, icônes et filets. */
+:root{
+  --dd-bouton:var(--dd-bouton-bordeaux);--ms-btn:var(--dd-bouton-bordeaux);--goldg:var(--dd-bouton-bordeaux);
+}
+/* Logo : DIVA en bordeaux, DIVINA en noir couture */
+header .logo .my,#splash .logo .my{color:var(--dd-bordeaux)!important;-webkit-text-fill-color:var(--dd-bordeaux)!important;background:none!important}
+header .logo .st,#splash .logo .st{color:var(--dd-noir)!important;-webkit-text-fill-color:var(--dd-noir)!important}
+/* Titres « Diva » et grands titres de cartes */
+.hz-st b,.ac-st b{color:var(--dd-bordeaux)!important}
+.hz-heart,.hz-hi .hz-heart{color:var(--dd-bordeaux)!important}
+/* Liens d'action (ex. « جهزي لبستي › ») */
+.hz .am-mot .am-go,.lk,a.more,.ac-more{color:var(--dd-bordeaux)!important}
+/* Boutons principaux : bordeaux bombé avec un fin rebord doré, texte ivoire */
+.btn:not(.ghost):not(.lb),.hz-call,.ac-cta,#splash .spbot #start,.send-b,.rm-main,.zf-big:not(.alt){
+  background:var(--dd-bouton-bordeaux)!important;color:#FFF8F0!important;
+  border:1.5px solid #C9A464!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(40,6,14,.35),0 2px 0 #3E0C17,0 10px 22px -8px rgba(107,26,44,.55)!important}
+.btn:not(.ghost):not(.lb) svg,.hz-call svg,.ac-cta svg{stroke:#FFF8F0!important}
+/* Barre du bas : onglet actif en bordeaux */
+nav.dock button[aria-current="page"]{color:var(--dd-bordeaux)!important}
+nav.dock button[aria-current="page"] svg{stroke:var(--dd-bordeaux)!important}
+nav.dock button[aria-current="page"]::after{background:var(--dd-bordeaux)!important}
+nav.dock .mj-bd,.mj-bd{background:var(--dd-bordeaux)!important}
+.ev-d{background:var(--dd-bordeaux)!important}
+/* Puce / onglet sélectionné dans les pages */
+.pk.on,.fchips .on,.occ-b.on,.zf-nav-in .on,[aria-pressed="true"].pk{border-color:var(--dd-bordeaux)!important;color:var(--dd-bordeaux)!important}
+/* Carte Diva de l'accueil : Diva à côté du texte, comme sur la maquette */
+.hz-st{overflow:visible!important}
+.hz-st::before{content:"";position:absolute;inset-inline-end:0;top:10px;bottom:86px;width:48%;border-start-end-radius:22px;
+  background:url("diva-carte.webp?v=1") no-repeat 40% 0/cover;pointer-events:none;z-index:0;
+  -webkit-mask:linear-gradient(to bottom,#000 80%,transparent 100%);mask:linear-gradient(to bottom,#000 80%,transparent 100%)}
+.hz-st>small,.hz-st>b,.hz-st>em,.hz-st>.hz-chip{position:relative;z-index:1;max-width:54%}
+.hz-st>.hz-call{position:relative;z-index:2}
+/* Rubans de soie bordeaux : coin en haut à droite (toutes les pages, sous l'en-tête) et sur le côté de l'accueil */
+header::after{content:"";position:absolute;top:0;right:0;width:62px;height:84px;
+  background:url("ruban-bordeaux.svg?v=1") no-repeat 100% 0/100% 100%;pointer-events:none;z-index:-1;opacity:.95}
+#page .hz{position:relative}
+#page .hz::before{content:"";position:absolute;left:-16px;top:560px;width:64px;height:118px;
+  background:url("ruban-bordeaux.svg?v=1") no-repeat 0 0/100% 100%;transform:scaleX(-1) rotate(10deg);pointer-events:none;z-index:0;opacity:.9}
+/* Avatar (initiale) du profil en bordeaux */
+.who .av{background:var(--dd-bouton-bordeaux)!important;color:#FFF8F0!important;border:1.5px solid #C9A464}
