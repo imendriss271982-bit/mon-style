@@ -1038,7 +1038,7 @@ body.talk #splash .tapaura{background:var(--accent);color:#fff;border-color:var(
 <script src="aura-silhouette.js?v=1"></script>
 <script src="zifafi-methode.js?v=4"></script>
 <script>
-const VERSION="230";
+const VERSION="231";
 // Bonjour de Diva : une seule fois par ouverture de l’app (gardé même si l’app se recharge pour une mise à jour).
 let HOME_HI=false;try{HOME_HI=sessionStorage.getItem("ms_hi")==="1"}catch(e){}
 function markHi(){HOME_HI=true;try{sessionStorage.setItem("ms_hi","1")}catch(e){}}
@@ -1945,7 +1945,7 @@ function evHTML(){const lg=EV_M[S.lang]?S.lang:"fr",M=EV_M[lg],today=new Date().
  const per=e=>{const a=d(e.debut),b=d(e.fin||e.debut);if(e.debut===(e.fin||e.debut))return a.j+" "+a.m+" "+a.y;if(a.m===b.m&&a.y===b.y)return a.j+"–"+b.j+" "+b.m+" "+b.y;return a.j+" "+a.m+(a.y!==b.y?" "+a.y:"")+" – "+b.j+" "+b.m+" "+b.y};
  const tbc={fr:"date à confirmer",en:"date to be confirmed",ar:"التاريخ بيتأكد"}[lg],see={fr:"Voir",en:"See",ar:"شوفي"}[lg],now={fr:"En ce moment",en:"On now",ar:"الحين"}[lg];
  const carte=e=>{const a=d(e.debut),on=e.debut<=today;const L=o=>o&&(o[lg]||o.fr)||"";
-  return `<a class="ev" ${e.lien?`href="${esc(e.lien)}" target="_blank" rel="noopener"`:""}><span class="ev-d"><b>${on?"•":a.j}</b><small>${on?now:a.m}</small></span><span class="ev-t"><b>${esc(L(e.titre))}</b><small>${esc(per(e))}${e.date_a_confirmer?" · "+tbc:""} · ${esc(e.lieu||"")}</small><p>${esc(L(e.desc))}</p></span>${e.lien?`<span class="ev-go">${see} ${lg==="ar"?"‹":"›"}</span>`:""}</a>`};
+  return `<a class="ev" ${e.lien?`href="${esc(e.lien)}" target="_blank" rel="noopener"`:""}><span class="ev-d"><b>${on?"•":a.j}</b><small>${on?now:a.m}</small></span><span class="ev-t"><b>${esc(L(e.titre))}</b><small>${esc(per(e))}${e.date_a_confirmer?" · "+tbc:""} · ${esc(e.lieu||"")}</small><p>${esc(L(e.desc))}</p></span>${e.lien?`<span class="ev-go">${see} ›</span>`:""}</a>`};
  const pn=e=>{const n=PAYS[e.pays||"QA"];return n?n.n:""};
  const autres={fr:"Ailleurs dans le Golfe",en:"Elsewhere in the Gulf",ar:"في باقي الخليج"}[lg],rien={fr:"Pas encore d’événement annoncé dans ton pays : voici ce qui se passe ailleurs dans le Golfe.",en:"No event announced in your country yet: here’s what’s on elsewhere in the Gulf.",ar:"ما في فعاليات معلنة في بلدچ للحين: هذا اللي صاير في باقي الخليج."}[lg];
  return `${list.length?`<div class="evl" data-noi18n>${list.map(carte).join("")}</div>`:`<div class="note" data-noi18n>${rien}</div>`}${ail.length?`<h3 class="ev-ail" data-noi18n>${autres}</h3><div class="evl" data-noi18n>${ail.map(e=>carte({...e,lieu:[e.lieu,tr(pn(e))].filter(Boolean).join(", ")})).join("")}</div>`:""}`}
