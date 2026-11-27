@@ -404,3 +404,7 @@ header::after{content:"";position:absolute;top:0;right:0;width:62px;height:84px;
 .ac-rd-i{border-color:rgba(107,26,44,.22)!important}
 .who .av{border-color:#4F1220!important}
 #page label.lb,#page a.lb,#page button.lb,#page .lb{background:var(--dd-bouton-bordeaux)!important;color:#FFF8F0!important;border:1.5px solid #4F1220!important}
+
+/* v235 (27 novembre 2026, Imen : « في الصفحة الرئيسية حابة أشيل اللوجو ») : plus de logo « DIVA / DIVINA » dans l'en-tête de l'ACCUEIL seulement.
+   Il reste sur l'écran d'ouverture et dans l'en-tête des autres pages. */
+body.pg-home header #mid.brand{display:none!important}
