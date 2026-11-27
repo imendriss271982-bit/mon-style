@@ -370,9 +370,37 @@ nav.dock .mj-bd,.mj-bd{background:var(--dd-bordeaux)!important}
 .hz-st>.hz-call{position:relative;z-index:2}
 /* Rubans de soie bordeaux : coin en haut à droite (toutes les pages, sous l'en-tête) et sur le côté de l'accueil */
 header::after{content:"";position:absolute;top:0;right:0;width:62px;height:84px;
-  background:url("ruban-bordeaux.svg?v=1") no-repeat 100% 0/100% 100%;pointer-events:none;z-index:-1;opacity:.95}
+  background:url("ruban-bordeaux.svg?v=2") no-repeat 100% 0/100% 100%;pointer-events:none;z-index:-1;opacity:.95}
 #page .hz{position:relative}
 #page .hz::before{content:"";position:absolute;left:-16px;top:560px;width:64px;height:118px;
-  background:url("ruban-bordeaux.svg?v=1") no-repeat 0 0/100% 100%;transform:scaleX(-1) rotate(10deg);pointer-events:none;z-index:0;opacity:.9}
+  background:url("ruban-bordeaux.svg?v=2") no-repeat 0 0/100% 100%;transform:scaleX(-1) rotate(10deg);pointer-events:none;z-index:0;opacity:.9}
 /* Avatar (initiale) du profil en bordeaux */
 .who .av{background:var(--dd-bouton-bordeaux)!important;color:#FFF8F0!important;border:1.5px solid #C9A464}
+
+/* ---------- v233. PLUS DE DORÉ (Imen, 27/11/2026 : « شيل ذهبي و كل bouton بالبرغاندي ») ----------
+   Toutes les couleurs dorées deviennent bordeaux ; TOUS les boutons (principaux ET secondaires) sont bordeaux. */
+:root{
+  --dd-or:#6B1A2C;--dd-or-texte:#6B1A2C;--dd-champagne:#EBD3D8;--dd-filet:rgba(107,26,44,.18);
+  --dd-logo-or:var(--dd-bouton-bordeaux);
+  --accent:#6B1A2C;--gold:#6B1A2C;--ms-gold-ink:#6B1A2C;--ms-wine:#6B1A2C;
+  --ms-champ-1:#EBD3D8;--ms-champ-2:#6B1A2C;--ms-champ-3:#F6E9EC;--ms-line:rgba(107,26,44,.18);--line:rgba(107,26,44,.16);
+}
+/* Rebord des boutons : bordeaux foncé au lieu d'or */
+.btn:not(.ghost):not(.lb),.hz-call,.ac-cta,#splash .spbot #start,.send-b,.rm-main,.zf-big:not(.alt),.who .av{border-color:#4F1220!important}
+/* Boutons secondaires aussi en bordeaux plein */
+.btn.ghost,.lb,.zf-u-b,.gr-man,.an-r,.zf-big.alt,#splash #ecoute,.ac-shuf,[data-acshuf],[data-jporte]{
+  background:var(--dd-bouton-bordeaux)!important;color:#FFF8F0!important;border:1.5px solid #4F1220!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #3E0C17,0 8px 18px -8px rgba(107,26,44,.5)!important}
+.btn.ghost svg,.lb svg{stroke:#FFF8F0!important}
+/* Icônes et pastilles qui étaient dorées */
+.ib svg,.lgbtn svg,.ac-met svg,.ac-lg svg,.ac-rd-i svg{stroke:#6B1A2C!important}
+.ac-met,.ac-lg,.ac-met b,.ac-lg b{color:#6B1A2C!important}
+.ib,.lgbtn,.ac-met,.ac-lg,.hz-chip{border-color:rgba(107,26,44,.22)!important}
+/* v233 : derniers dorés de l'interface (les pastilles de couleurs des palettes clientes restent telles quelles) */
+.hz .ac-cta,.hz .ac-jour .ac-cta,.hz .ac-an .ac-cta{background:var(--dd-bouton-bordeaux)!important;border:1.5px solid #4F1220!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(40,6,14,.35),0 2px 0 #3E0C17,0 10px 22px -8px rgba(107,26,44,.55)!important;text-shadow:none}
+.ptn-fav,.ptn-fav.promo{background:var(--dd-bordeaux)!important;color:#FFF8F0!important}
+.bar i,#waitbar,.wait i{background:linear-gradient(90deg,#EBD3D8,#8A2A3E 60%,#6B1A2C)!important;box-shadow:0 0 10px rgba(107,26,44,.4)!important}
+.ac-rd-i{border-color:rgba(107,26,44,.22)!important}
+.who .av{border-color:#4F1220!important}
+#page label.lb,#page a.lb,#page button.lb,#page .lb{background:var(--dd-bouton-bordeaux)!important;color:#FFF8F0!important;border:1.5px solid #4F1220!important}

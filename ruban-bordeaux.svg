@@ -16,5 +16,5 @@
   <!-- Ruban de soie bordeaux qui tombe dans le coin (maquette d'Imen, 27/11/2026) -->
   <path d="M200 0 L120 0 C150 40 120 90 60 120 C20 140 10 175 40 205 C70 232 130 240 200 260 Z" fill="url(#s)"/>
   <path d="M168 0 C180 50 150 100 95 128 C60 146 52 172 74 196" fill="none" stroke="url(#r)" stroke-width="10" stroke-linecap="round"/>
-  <path d="M120 0 C150 40 120 90 60 120 C20 140 10 175 40 205" fill="none" stroke="#C9A464" stroke-opacity=".55" stroke-width="1.2"/>
+  <path d="M120 0 C150 40 120 90 60 120 C20 140 10 175 40 205" fill="none" stroke="#F3DCE1" stroke-opacity=".5" stroke-width="1.2"/>
 </svg>
