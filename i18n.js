@@ -3,6 +3,25 @@
    Le texte affiché à l'écran et la voix de Diva sont traduits automatiquement à partir de cette liste.
    Pour corriger une traduction : modifie simplement la 2e (anglais) ou la 3e (arabe) colonne. */
 const I18N_D=[
+// ——— v236 : « Je te prépare ta tenue » (accueil → garde-robe) ———
+["Belle matinée","Good morning","صباحچ حلو"],
+["Bel après-midi","Good afternoon","يومچ حلو"],
+["Belle soirée","Good evening","مساءچ حلو"],
+["Ta tenue du jour est prête 💕","Your outfit of the day is ready 💕","لبستچ اليوم جاهزة 💕"],
+["Voir ma tenue ›","See my outfit ›","شوفي لبستچ ›"],
+["Je te prépare ta tenue du jour ?","Shall I put together your outfit for today?","تبين أنسّق لچ لبسچ اليوم؟"],
+["Oui, prépare-moi ma tenue ✨","Yes, style me ✨","إيه، نسّقي لي ✨"],
+["Photographie 5 pièces de ta garde-robe","Photograph 5 pieces from your wardrobe","صوّري ٥ قطع من خزانتچ"],
+["Ajoute un haut et un bas, ou une robe","Add a top and a bottom, or a dress","زيدي قطعة فوق وقطعة تحت، أو فستان"],
+["Et chaque matin, je te prépare ta tenue avec tes vêtements.","And every morning, I’ll put together your outfit from your own clothes.","وكل صباح أجهّز لچ لبسچ من ملابسچ."],
+["Ouvrir ma garde-robe ›","Open my wardrobe ›","افتحي خزانتي ›"],
+["Mes pièces","My pieces","قطعي"],
+["J’ouvre ta garde-robe…","Opening your wardrobe…","أفتح خزانتچ…"],
+["Je choisis tes pièces avec la météo et ton occasion.","Picking your pieces for the weather and your plans.","أختار قطعچ حسب الجو ومشوارچ."],
+["Je la porte ❤️","I’ll wear it ❤️","بلبسها ❤️"],
+["Change une pièce 🔄","Change one piece 🔄","غيّري قطعة 🔄"],
+["Une autre tenue ↻","Another outfit ↻","لبسة ثانية ↻"],
+["Où vas-tu aujourd’hui ?","Where are you off to today?","وين رايحة اليوم؟"],
 // ——— v227 : garde-robe facile, tenue du matin, Diva amie ———
 ["Ta garde-robe","Your wardrobe","خزانتچ"],
 ["Ta garde-robe en 5 minutes","Your wardrobe in 5 minutes","خزانتچ في 5 دقايق"],

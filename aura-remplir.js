@@ -142,6 +142,8 @@ function rmOuvrirJour() {
   RM_OUVRIR = false;
   try {
     if (typeof cpEv === "function") cpEv("matin_notif");
+    // v236 : la notification ouvre la garde-robe, où Diva assemble la tenue (aura-matin.js).
+    if (typeof mtOuvrir === "function") return mtOuvrir();
     go("jour");
     const fait = typeof JR !== "undefined" && typeof jrAuj === "function" && JR.d === jrAuj() && JR.look;
     if (!fait && typeof jrChoisir === "function" && (typeof jrPret !== "function" || jrPret())) jrChoisir(false);

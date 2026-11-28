@@ -82,7 +82,9 @@ function jrRecentes() {
 function jrPret() { try { const c = grCount(); return grReady() || (c.tot >= 2 && c.hauts >= 1 && c.bas >= 1); } catch (e) { return false; } }
 
 const JR_JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
-async function jrChoisir(autre) {
+async function jrChoisir(autre, une) {
+  // v236 (Imen : « غيّري قطعة ») : une = garder la tenue et changer UNE seule pièce.
+  une = !!(une && JR.look && JR.d === jrAuj());
   if (typeof isVip === "function" && !isVip()) return paywall("garde");
   if (!jrPret() || S.jrBusy) return;
   const occ = jrOcc(), o = GR_OCC.find(x => x[0] === occ);
@@ -95,7 +97,8 @@ async function jrChoisir(autre) {
   const meteo = JR_METEO ? `Météo à ${v.fr} aujourd’hui : ${JR_METEO.t} °C maintenant (de ${JR_METEO.min} à ${JR_METEO.max} °C). Adapte les matières et les couches à cette température, et pense à la climatisation forte à l’intérieur (une veste légère si besoin).` : `Climat du Golfe (${v.fr}) : chaleur dehors, climatisation forte à l’intérieur.`;
   const pr = REF_TENUE + " Tu es styliste personnelle. Choisis UNE seule tenue pour aujourd’hui (" + JR_JOURS[new Date().getDay()] + "), occasion « " + o[1] + " » (" + o[2] + ")." + (typeof golfeRegle === "function" ? golfeRegle(occ) : "") + " " + meteo +
     (rec.length ? " Évite si possible ces pièces, portées ces 3 derniers jours : " + rec.map(x => x.id).join(", ") + "." : "") +
-    (deja.length ? " Propose une tenue différente de celles-ci (change au moins deux pièces) : " + deja.join(" ; ") + "." : "") +
+    (une ? " Garde cette tenue (" + JR.look.pieces.join("+") + ") et change EXACTEMENT UNE seule pièce par une autre pièce de sa garde-robe ; garde toutes les autres pièces." :
+    deja.length ? " Propose une tenue différente de celles-ci (change au moins deux pièces) : " + deja.join(" ; ") + "." : "") +
     " Utilise UNIQUEMENT les pièces de sa garde-robe ci-dessous (leurs identifiants) : un haut et un bas, ou une robe, ou une abaya (avec ce qu’on porte dessous si elle l’a), plus si possible chaussures, sac ou accessoire. Respecte son profil : " + (PROFIL() || "inconnu") + ". " + (typeof pfRules === "function" ? pfRules() : "") +
     " N’invente aucune pièce, aucune marque, aucun prix. Le conseil tient en UNE phrase courte : pourquoi cette tenue lui va aujourd’hui. Si une pièce manque vraiment, mets-la dans « manque » (achat facultatif), sinon laisse vide.\nGarde-robe :\n" + grItemsTxt() + "\n" + FMT +
     'Format : {"titre":"2 à 4 mots","pieces":["id"],"conseil":"1 phrase courte","manque":"pièce à acheter, ou vide"}';

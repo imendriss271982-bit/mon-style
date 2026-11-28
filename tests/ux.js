@@ -34,7 +34,7 @@ const items=[['Abaya noire','abaya','#111111'],['Chemise soie','haut','#f5efe6']
  p=await open(390,full);
  ok(await p.evaluate(()=>!document.querySelector('.hz-cats,.hz-acts:not(.ac-acts),.hr-step,.pt-now,.fx-pied')),'Un seul accueil : aucun bloc de l’ancien accueil');
  await p.click('.ac-ronds [data-go="tenues"]');await p.waitForTimeout(200);ok(await p.evaluate(()=>S.page==='tenues'&&/Chic du lundi/.test(document.body.innerText)&&!!document.querySelector('[data-galt="quotidien:0:chic"]')),'« Créer une tenue » → la vraie tenue créée, avec les ajustements');
- await p.evaluate(()=>go('garde'));ok(await p.evaluate(()=>!document.querySelector('.gr-look')&&document.querySelectorAll('.gr-grid .gr-it').length===8&&!!document.querySelector('.gr-tot')),'Garde-robe : seulement les articles, lien vers Mes tenues');
+ await p.evaluate(()=>go('garde'));ok(await p.evaluate(()=>!document.querySelector('.gr-look')&&document.querySelectorAll('.gr-grid .gr-it').length===8&&!!document.querySelector('.mt-tabs [data-mttab="tenues"]')),'Garde-robe : seulement les articles, onglet « Mes tenues » (v236)');
  ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('monstyle_gr')).items.length===8),'Données de garde-robe conservées');
  // ——— Arabe ———
  await p.evaluate(()=>{S.lang='ar';save();home();window.i18nApply&&i18nApply()});await p.waitForTimeout(400);

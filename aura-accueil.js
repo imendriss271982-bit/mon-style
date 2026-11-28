@@ -40,38 +40,40 @@ function acConseil(pret) {
   if (t >= 22) return "Temps doux : une couche légère pour le soir";
   return "Il fait frais : pense à une veste";
 }
+// v236 (Imen, 28 novembre 2026 : « فوق جاي سالي اليوم الحلو، بدك أنسق لك ملابسك… لما تضغط عليها تروح كأنها راحت للخزانة ») :
+// la 1re carte devient un bonjour de Diva : « Belle matinée [prénom] ☀️ — Je te prépare ta tenue du jour ? ».
+// La toucher ouvre SA GARDE-ROBE (aura-matin.js) où Diva assemble la tenue sous ses yeux, avec ses vraies pièces.
+//  pas de quoi faire une tenue → « Photographie 5 pièces… » / « Ajoute un haut et un bas… » → garde-robe ;
+//  tenue déjà prête aujourd'hui → « Ta tenue du jour est prête 💕 » (ses pièces en petit) → garde-robe.
+function acSalut() { const h = new Date().getHours(); return h < 12 ? "Belle matinée" : h < 18 ? "Bel après-midi" : "Belle soirée"; }
 function acJour() {
-  // v176 (Imen, 8 novembre 2026 : « الواردروب فيها لبس، ليش هحقله حط 7 ملابس ؟ ») : la carte change selon la garde-robe.
-  //  0 pièce → « Ajoute tes premières pièces » ; pas encore de quoi faire une tenue → « Ajouter mes vêtements » ;
-  //  de quoi faire une tenue → « Choisis ma tenue » (+ petit lien si moins de GR_MIN pièces) ;
-  //  tenue choisie → la tenue avec ses pièces, « Je la porte ✓ » et « Autre idée ↻ ». Plus jamais « Ajoute 7 pièces » quand il y a des vêtements.
-  let l = null, pret = false, plein = false, n = 0;
+  let l = null, pret = false, n = 0;
   try { if (typeof jrMeteo === "function") jrMeteo(); } catch (e) {}
   try { l = typeof JR !== "undefined" && typeof jrAuj === "function" && JR.d === jrAuj() ? JR.look : null; } catch (e) {}
   try { pret = typeof jrPret === "function" ? jrPret() : grReady(); } catch (e) {}
-  try { plein = grReady(); } catch (e) {}
   try { n = grCount().tot; } catch (e) {}
+  let nom = ""; try { nom = typeof NOM !== "undefined" && NOM && NOM !== "ma belle" ? (typeof cap === "function" ? cap(NOM) : NOM) : ""; } catch (e) {}
+  const hi = `<span class="ac-hi"><span>${acSalut()}</span>${nom ? ` <span data-noi18n>${esc(nom)}</span>` : ""} <span aria-hidden="true">☀️</span></span>`;
   if (l && l.titre) {
     const by = id => GR.items.find(x => x.id === id), it = (l.pieces || []).map(by).filter(Boolean).slice(0, 4);
-    const porte = typeof JR !== "undefined" && JR.porte;
-    return `<div class="hr-card jr-home ac-jour ac-pret" data-go="jour"><span class="hr-lab">Ma tenue du jour</span><b>${esc(l.titre)}</b>
+    return `<div class="hr-card jr-home ac-jour ac-pret" data-acgo role="button" tabindex="0">${hi}<b>Ta tenue du jour est prête 💕</b>
      ${it.length ? `<span class="ac-ph" style="--n:${it.length}">${it.map(x => `<span>${grImg(x)}</span>`).join("")}</span>` : ""}
-     ${l.conseil ? `<small>${esc(l.conseil)}</small>` : ""}
-     <span class="ac-2">${porte ? `<span class="ac-ok">Portée aujourd’hui ✓</span>` : `<button class="ac-cta" data-jporte>Je la porte ✓</button>`}<button class="ac-sec" data-acshuf>Autre idée ↻</button></span></div>`;
+     <small data-noi18n>${esc(l.titre)}</small>
+     <button class="ac-cta" data-acgo>Voir ma tenue ›</button></div>`;
   }
-  const cta = pret ? `<button class="ac-cta" data-acgo>Choisis ma tenue ›</button>`
-    : `<button class="ac-cta" data-go="garde">${n ? "Ajouter mes vêtements ›" : "Ajoute tes premières pièces ›"}</button>`;
-  const txt = pret ? acConseil(true) : n ? "Ajoute un haut et un bas, ou une robe, et je compose ta tenue" : acConseil(false);
-  return `<div class="hr-card jr-home ac-jour" data-go="jour"><span class="hr-lab">Ma tenue du jour</span><b>Que porter aujourd’hui ?</b>
-   <small>${txt}</small>${cta}${pret && !plein ? `<button class="ac-plus" data-go="garde">Ajoute d’autres pièces pour plus d’idées ›</button>` : ""}</div>`;
+  if (pret) return `<div class="hr-card jr-home ac-jour" data-acgo role="button" tabindex="0">${hi}<b>Je te prépare ta tenue du jour ?</b>
+   <small>${acConseil(true)}</small><button class="ac-cta" data-acgo>Oui, prépare-moi ma tenue ✨</button></div>`;
+  return `<div class="hr-card jr-home ac-jour" data-go="garde" role="button" tabindex="0">${hi}<b>${n ? "Ajoute un haut et un bas, ou une robe" : "Photographie 5 pièces de ta garde-robe"}</b>
+   <small>Et chaque matin, je te prépare ta tenue avec tes vêtements.</small><button class="ac-cta" data-go="garde">Ouvrir ma garde-robe ›</button></div>`;
 }
 
-// « Choisis ma tenue » / « Autre idée » depuis l'accueil : on ouvre la page du jour et Diva compose tout de suite.
+// La carte (ou son bouton) → la garde-robe ; Diva compose tout de suite s'il n'y a pas encore de tenue aujourd'hui.
 addEventListener("click", e => {
-  const t = e.target.closest("[data-acgo],[data-acshuf]");
-  if (!t || typeof jrChoisir !== "function") return;
+  const t = e.target.closest("[data-acgo]");
+  if (!t) return;
   e.stopPropagation();
-  S.flow = null; go("jour"); jrChoisir(t.hasAttribute("data-acshuf"));
+  if (typeof mtOuvrir === "function") return mtOuvrir();
+  S.flow = null; go("jour"); if (typeof jrChoisir === "function") jrChoisir(false);
 }, true);
 
 // En haut, près de Diva : la météo à la place de « Qu'est-ce qu'on porte aujourd'hui ? » (la question est dans la carte).
@@ -208,6 +210,7 @@ ${acDuo()}`;
 .hz .ac-jour{margin-top:16px}
 .hz .ac-jour b{font-size:19px}
 .hz .ac-jour small{display:block;margin-top:4px}
+.hz .ac-jour .ac-hi{display:block;margin-bottom:4px;font-size:13px;letter-spacing:.3px;color:var(--accent,#8C6D35);font-weight:600}
 .hz .ac-jour{cursor:pointer}
 .hz .ac-jour .ac-cta{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:44px;margin-top:12px;padding:9px 18px;border:0;border-radius:999px;background:var(--goldg,linear-gradient(135deg,#8C6D35,#7A5E2C 55%,#6E5428));color:#fff;font:inherit;font-weight:600;font-size:14px;box-shadow:0 4px 12px rgba(140,109,53,.25);cursor:pointer}
 .hz .ac-jour .ac-sec{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;padding:9px 16px;border-radius:999px;border:1.5px solid #C9A063;background:#fff;color:var(--accent,#8C6D35);font:inherit;font-weight:600;font-size:14px;cursor:pointer}

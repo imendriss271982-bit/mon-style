@@ -19,12 +19,13 @@ let fails=0;const ok=(c,m)=>{console.log((c?'✓ ':'✗ ')+m);if(!c)fails++};
  // Garde-robe prête
  await p.evaluate(it=>localStorage.setItem('monstyle_gr',JSON.stringify({items:it,looks:{},saved:[]})),items);
  await boot();
- ok(await p.$('.jr-home[data-view="jour"],.jr-home[data-go="jour"]'),'Accueil : carte « Que porter aujourd’hui ? »');
+ ok(await p.$('.jr-home[data-acgo]'),'Accueil : carte « Je te prépare ta tenue du jour ? »');
  ok(await p.evaluate(()=>!document.querySelector('.jr-home img')),'Accueil : aucune photo de vêtement sur la carte');
  await p.waitForTimeout(300);
  ok(await p.evaluate(()=>/°C/.test((document.querySelector('.ac-met')||document.querySelector('.jr-home')).textContent)),'Accueil : météo affichée (près de Diva)');
- await p.click('.jr-home');await p.waitForTimeout(300);
- ok(await p.evaluate(()=>S.page==='jour'),'La carte ouvre la page du jour');
+ // v236 : la carte ouvre la garde-robe (tests/matin.js) ; la page du jour reste (lien, notification ancienne).
+ await p.evaluate(()=>go('jour'));await p.waitForTimeout(300);
+ ok(await p.evaluate(()=>S.page==='jour'),'La page du jour s’ouvre');
  ok(await p.evaluate(()=>document.querySelectorAll('[data-jocc]').length>=6),'Choix de l’occasion');
  await p.click('[data-jocc="soiree"]');
  ok(await p.evaluate(()=>document.querySelector('[data-jocc="soiree"]').getAttribute('aria-pressed')==='true'),'Occasion choisie surlignée');
