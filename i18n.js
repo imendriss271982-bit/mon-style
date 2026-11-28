@@ -3,6 +3,13 @@
    Le texte affiché à l'écran et la voix de Diva sont traduits automatiquement à partir de cette liste.
    Pour corriger une traduction : modifie simplement la 2e (anglais) ou la 3e (arabe) colonne. */
 const I18N_D=[
+// ——— v237 : le mot de Diva propose la tenue du jour ———
+["Belle matinée {0} ☀️ Tu veux que je te prépare ta tenue du jour ?","Good morning {0} ☀️ Shall I put together your outfit for today?","صباحچ حلو {0} ☀️ تبين أنسّق لچ لبسچ اليوم؟"],
+["Bel après-midi {0} ☀️ Tu veux que je te prépare ta tenue du jour ?","Good afternoon {0} ☀️ Shall I put together your outfit for today?","يومچ حلو {0} ☀️ تبين أنسّق لچ لبسچ اليوم؟"],
+["Belle soirée {0} 🌙 Tu veux que je te prépare une tenue ?","Good evening {0} 🌙 Shall I put together an outfit for you?","مساءچ حلو {0} 🌙 تبين أنسّق لچ لبسة؟"],
+["Belle matinée ☀️ Tu veux que je te prépare ta tenue du jour ?","Good morning ☀️ Shall I put together your outfit for today?","صباحچ حلو ☀️ تبين أنسّق لچ لبسچ اليوم؟"],
+["Bel après-midi ☀️ Tu veux que je te prépare ta tenue du jour ?","Good afternoon ☀️ Shall I put together your outfit for today?","يومچ حلو ☀️ تبين أنسّق لچ لبسچ اليوم؟"],
+["Belle soirée 🌙 Tu veux que je te prépare une tenue ?","Good evening 🌙 Shall I put together an outfit for you?","مساءچ حلو 🌙 تبين أنسّق لچ لبسة؟"],
 // ——— v236 : « Je te prépare ta tenue » (accueil → garde-robe) ———
 ["Belle matinée","Good morning","صباحچ حلو"],
 ["Bel après-midi","Good afternoon","يومچ حلو"],

@@ -56,14 +56,14 @@ function acJour() {
   const hi = `<span class="ac-hi"><span>${acSalut()}</span>${nom ? ` <span data-noi18n>${esc(nom)}</span>` : ""} <span aria-hidden="true">☀️</span></span>`;
   if (l && l.titre) {
     const by = id => GR.items.find(x => x.id === id), it = (l.pieces || []).map(by).filter(Boolean).slice(0, 4);
-    return `<div class="hr-card jr-home ac-jour ac-pret" data-acgo role="button" tabindex="0">${hi}<b>Ta tenue du jour est prête 💕</b>
+    return `<div class="hr-card jr-home ac-jour ac-pret" data-acgo role="button" tabindex="0"><span class="hr-lab">Ma tenue du jour</span><b data-noi18n>${esc(l.titre)}</b>
      ${it.length ? `<span class="ac-ph" style="--n:${it.length}">${it.map(x => `<span>${grImg(x)}</span>`).join("")}</span>` : ""}
-     <small data-noi18n>${esc(l.titre)}</small>
      <button class="ac-cta" data-acgo>Voir ma tenue ›</button></div>`;
   }
-  if (pret) return `<div class="hr-card jr-home ac-jour" data-acgo role="button" tabindex="0">${hi}<b>Je te prépare ta tenue du jour ?</b>
-   <small>${acConseil(true)}</small><button class="ac-cta" data-acgo>Oui, prépare-moi ma tenue ✨</button></div>`;
-  return `<div class="hr-card jr-home ac-jour" data-go="garde" role="button" tabindex="0">${hi}<b>${n ? "Ajoute un haut et un bas, ou une robe" : "Photographie 5 pièces de ta garde-robe"}</b>
+  // v237 : le bonjour et la question sont dans le mot de Diva (aura-amie.js) ; la carte garde la question simple.
+  if (pret) return `<div class="hr-card jr-home ac-jour" data-acgo role="button" tabindex="0"><span class="hr-lab">Ma tenue du jour</span><b>Que porter aujourd’hui ?</b>
+   <small>${acConseil(true)}</small><button class="ac-cta" data-acgo>Choisis ma tenue ›</button></div>`;
+  return `<div class="hr-card jr-home ac-jour" data-go="garde" role="button" tabindex="0"><span class="hr-lab">Ma tenue du jour</span><b>${n ? "Ajoute un haut et un bas, ou une robe" : "Photographie 5 pièces de ta garde-robe"}</b>
    <small>Et chaque matin, je te prépare ta tenue avec tes vêtements.</small><button class="ac-cta" data-go="garde">Ouvrir ma garde-robe ›</button></div>`;
 }
 

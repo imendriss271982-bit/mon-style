@@ -50,14 +50,14 @@ const SHOTS=process.env.SHOTS||'';
  await open({gr,res:RES});await p.evaluate(()=>{JR={d:jrAuj(),occ:'quotidien',look:{titre:'Chic du jeudi',conseil:'Blazer noir et pantalon',pieces:['x0','x4']},porte:0,vus:[]};render(false)});await p.waitForTimeout(300);
  okk(await p.evaluate(()=>document.querySelector('.ac-jour').innerText.includes('Chic du jeudi')),'Tenue du jour affichée dans la 1re carte');
  okk(await p.evaluate(()=>document.querySelectorAll('.ac-jour .ac-ph img,.ac-jour .ac-ph svg').length)===2,'v176 : les pièces de la tenue sont montrées');
- okk(await p.evaluate(()=>/prête/.test(document.querySelector('.ac-jour').innerText)&&!!document.querySelector('.ac-jour [data-acgo]')),'v236 : « Ta tenue du jour est prête » → garde-robe');
+ okk(await p.evaluate(()=>/prête/.test(document.querySelector('.am-mot').innerText)&&!!document.querySelector('.ac-jour [data-acgo]')),'v237 : « Ta tenue du jour est prête » (mot de Diva) + carte → garde-robe');
  okk(!(await p.evaluate(()=>/7/.test(document.querySelector('.ac-jour').innerText))),'v176 : plus de « 7 pièces »');
  // v176 : carte selon la garde-robe
  await open({res:RES});okk(await p.evaluate(()=>{const c=document.querySelector('.ac-jour .ac-cta');return c&&c.dataset.go==='garde'&&/garde-robe/.test(c.innerText)&&/Photographie/.test(document.querySelector('.ac-jour').innerText)}),'v236 : garde-robe vide → « Photographie 5 pièces » + « Ouvrir ma garde-robe »');
  await open({gr:[{id:'a',cat:'haut',nom:'Chemise',img:''}],res:RES});okk(await p.evaluate(()=>{const c=document.querySelector('.ac-jour .ac-cta');return c.dataset.go==='garde'&&/un haut et un bas/.test(document.querySelector('.ac-jour').innerText)}),'v236 : une seule pièce → « Ajoute un haut et un bas »');
  await open({gr:[{id:'a',cat:'haut',nom:'Chemise',img:''},{id:'b',cat:'pantalon',nom:'Pantalon',img:''}],res:RES});
- okk(await p.evaluate(()=>!!document.querySelector('.ac-jour [data-acgo]')&&/prépare/.test(document.querySelector('.ac-jour').innerText)),'v236 : un haut + un bas → « Je te prépare ta tenue du jour ? »');
- await open({gr,res:RES});okk(await p.evaluate(()=>!!document.querySelector('.ac-jour [data-acgo]')&&/Belle|Bel /.test(document.querySelector('.ac-jour .ac-hi').innerText)),'v236 : garde-robe pleine → bonjour selon l’heure + « Oui, prépare-moi ma tenue »');
+ okk(await p.evaluate(()=>!!document.querySelector('.ac-jour [data-acgo]')&&/prépare/.test(document.querySelector('.am-mot').innerText)),'v237 : un haut + un bas → Diva demande « Tu veux que je te prépare ta tenue du jour ? »');
+ await open({gr,res:RES});okk(await p.evaluate(()=>!!document.querySelector('.am-mot.am-mt [data-acgo]')&&/Belle|Bel /.test(document.querySelector('.am-mot').innerText)),'v237 : garde-robe pleine → bonjour selon l’heure dans le mot de Diva + « Oui, prépare-moi ma tenue »');
  await p.evaluate(()=>{window.jrChoisir=a=>{window.JRA=a===true?'autre':'go'}});await p.click('.ac-jour [data-acgo]');await p.waitForTimeout(300);
  okk(await p.evaluate(()=>S.page==='garde'&&window.JRA==='go'),'v236 : « Oui, prépare-moi ma tenue » ouvre la garde-robe et lance Diva');
  // Arabe + largeurs

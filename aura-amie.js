@@ -52,6 +52,16 @@ function amMot() {
   // 2. Événement passé, pas encore de nouvelles (et pas déjà une question sur l'accueil).
   const passe = !carteSuivi && l.filter(x => x.k === "event" && x.quand && !x.rep && x.quand < now && now - x.quand < 3 * 864e5).slice(-1)[0];
   if (passe) return ["J’espère que « {0} » s’est bien passé. Raconte-moi quand tu veux 💛", passe.quoi, "chat"];
+  // v237 (Imen, 28 novembre 2026 : « صباحك حلو، تبين أنسق لك لبسك… بس هون تتغير ») : le mot de Diva propose la tenue du jour
+  // (selon l'heure), dès qu'elle a de quoi faire une tenue ; toucher → garde-robe où Diva assemble la tenue (aura-matin.js).
+  let pret = false; try { pret = typeof jrPret === "function" && jrPret(); } catch (e) {}
+  if (pret) {
+    let faite = false; try { faite = !!(JR.d === jrAuj() && JR.look); } catch (e) {}
+    if (faite) return ["Ta tenue du jour est prête 💕", "", "voir"];
+    const nm = typeof NOM !== "undefined" && NOM && NOM !== "ma belle" ? NOM : "";
+    const base = h < 12 ? "Belle matinée{0} ☀️ Tu veux que je te prépare ta tenue du jour ?" : h < 18 ? "Bel après-midi{0} ☀️ Tu veux que je te prépare ta tenue du jour ?" : "Belle soirée{0} 🌙 Tu veux que je te prépare une tenue ?";
+    return nm ? [base.replace("{0}", " {0}"), nm, "mt"] : [base.replace("{0}", ""), "", "mt"];
+  }
   // 3. Belle note récente.
   const belle = l.filter(x => x.k === "oc" && x.note >= 8 && now - x.t < 4 * 864e5 && !amMemeJour(x.t, now)).slice(-1)[0];
   if (belle) return ["Ta dernière tenue était superbe ({0}/10), j’y pense encore ✨", String(belle.note), ""];
@@ -80,8 +90,10 @@ if (typeof P.home === "function") {
       const [phrase, v, act] = amMot();
       const txt = esc(phrase.replace("{0}", v));
       const bouton = act === "tenues" ? `<button type="button" class="am-go" data-go="tenues">Préparer ma tenue ›</button>`
-        : act === "chat" ? `<button type="button" class="am-go" data-go="chat">Écrire à Diva ›</button>` : "";
-      const mot = `<div class="am-mot"><img src="aura-face.jpg?v=5" alt="" width="34" height="34"><p><span>${txt}</span>${bouton}</p></div>`;
+        : act === "chat" ? `<button type="button" class="am-go" data-go="chat">Écrire à Diva ›</button>`
+        : act === "mt" ? `<button type="button" class="am-go" data-acgo>Oui, prépare-moi ma tenue ✨</button>`
+        : act === "voir" ? `<button type="button" class="am-go" data-acgo>Voir ma tenue ›</button>` : "";
+      const mot = `<div class="am-mot${act === "mt" || act === "voir" ? " am-mt" : ""}"${act === "mt" || act === "voir" ? " data-acgo" : ""}><img src="aura-face.jpg?v=5" alt="" width="34" height="34"><p><span>${txt}</span>${bouton}</p></div>`;
       // Juste sous la salutation et la météo, avant toutes les cartes.
       const t = document.createElement("template"); t.innerHTML = o.html;
       const top = t.content.querySelector(".hz-top");
@@ -110,6 +122,8 @@ if (typeof PROFIL === "function") {
 .hz .am-mot p{margin:0;font-size:15px;line-height:1.45;color:var(--ink,#1C1714)}
 .hz .am-mot p span{font-style:italic}
 .hz .am-mot .am-go{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;padding:0;border:0;background:none;color:var(--accent,#7A5B26);font:inherit;font-weight:600;font-style:normal;cursor:pointer}
-[dir="rtl"] .hz .am-mot p span{font-style:normal}`;
+[dir="rtl"] .hz .am-mot p span{font-style:normal}
+.hz .am-mot.am-mt{cursor:pointer}
+.hz .am-mot.am-mt .am-go{display:flex}`;
   document.head.appendChild(st);
 })();

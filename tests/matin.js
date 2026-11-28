@@ -12,8 +12,9 @@ let fails=0;const ok=(c,m)=>{console.log((c?'✓ ':'✗ ')+m);if(!c)fails++};
  await p.goto(URL);
  await p.evaluate(([it,res])=>{localStorage.clear();localStorage.setItem('monstyle',JSON.stringify({nom:'Imen',lang:'fr',later:true,info:{email:'t@t.t'},res:{...res,couleurs:{saison:Object.keys(SEASONS)[0]}}}));localStorage.setItem('monstyle_gr',JSON.stringify({items:it,looks:{},saved:[]}))},[items,RES]);
  await boot();
- const carte=await p.evaluate(()=>document.querySelector('.ac-jour')?.innerText||'');
- ok(/Imen/.test(carte)&&/prépare/.test(carte),'Accueil : bonjour avec le prénom + « Je te prépare ta tenue du jour ? »');
+ const carte=await p.evaluate(()=>document.querySelector('.am-mot.am-mt')?.innerText||'');
+ ok(/Imen/.test(carte)&&/prépare/.test(carte),'v237 Mot de Diva : bonjour avec le prénom + « Tu veux que je te prépare ta tenue du jour ? »');
+ ok(await p.evaluate(()=>!/Imen/.test(document.querySelector('.ac-jour').innerText)),'v237 : pas de bonjour en double dans la grande carte');
  ok(await p.evaluate(()=>{const hx=document.querySelector('#page .hx');const k=[...hx.children].findIndex(x=>x.classList.contains('ac-jour'));const s=[...hx.children].findIndex(x=>x.classList.contains('ac-st'));return k>=0&&k<s}),'La carte est en haut, avant Diva');
  // Diva simulée : 1) tenue, 2) une pièce changée, 3) autre tenue
  await p.evaluate(()=>{window.__pr=[];let n=0;SAMPLE={json:async pr=>{__pr.push(pr);n++;await new Promise(r=>setTimeout(r,250));
@@ -48,7 +49,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'✓ ':'✗ ')+m);if(!c)fails++};
  ok(await p.evaluate(()=>S.page==='garde'&&!!document.querySelector('.mt-studio .mt-p')),'Retour « Mes pièces » : la tenue du jour est toujours là');
  // Accueil : tenue prête
  await p.evaluate(()=>{S.hist=[];home()});await p.waitForTimeout(250);
- ok(await p.evaluate(()=>/prête/.test(document.querySelector('.ac-jour').innerText)&&/Soir chic/.test(document.querySelector('.ac-jour').innerText)),'Accueil : « Ta tenue du jour est prête 💕 »');
+ ok(await p.evaluate(()=>/prête/.test(document.querySelector('.am-mot').innerText)&&/Soir chic/.test(document.querySelector('.ac-jour').innerText)),'Accueil : « Ta tenue du jour est prête 💕 » (mot de Diva) + la tenue dans la carte');
  await p.evaluate(()=>{window.__n=__pr.length});await p.click('.ac-jour [data-acgo]');await p.waitForTimeout(300);
  ok(await p.evaluate(()=>S.page==='garde'&&__pr.length===__n),'Tenue prête : la garde-robe s’ouvre sans redemander à Diva');
  // Garde-robe vide : la carte invite à photographier
@@ -60,7 +61,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'✓ ':'✗ ')+m);if(!c)fails++};
  // Arabe
  await p.evaluate(it=>{localStorage.setItem('monstyle_gr',JSON.stringify({items:it,looks:{},saved:[]}));const m=JSON.parse(localStorage.getItem('monstyle'));m.lang='ar';localStorage.setItem('monstyle',JSON.stringify(m))},items);
  await boot();await p.waitForTimeout(300);
- const ar=await p.evaluate(()=>document.querySelector('.ac-jour').innerText);
+ const ar=await p.evaluate(()=>document.querySelector('.am-mot').innerText);
  ok(/(صباحچ|يومچ|مساءچ) حلو/.test(ar)&&/أنسّق/.test(ar),'Arabe : « صباحچ حلو … تبين أنسّق لچ لبسچ اليوم؟ » ('+ar.split('\n')[0]+')');
  await p.evaluate(()=>go('garde'));await p.waitForTimeout(200);
  ok(await p.evaluate(()=>/قطعي/.test(document.querySelector('.mt-tabs').innerText)),'Arabe : onglet « قطعي »');
