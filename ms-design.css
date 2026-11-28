@@ -408,3 +408,18 @@ header::after{content:"";position:absolute;top:0;right:0;width:62px;height:84px;
 /* v235 (27 novembre 2026, Imen : « في الصفحة الرئيسية حابة أشيل اللوجو ») : plus de logo « DIVA / DIVINA » dans l'en-tête de l'ACCUEIL seulement.
    Il reste sur l'écran d'ouverture et dans l'en-tête des autres pages. */
 body.pg-home header #mid.brand{display:none!important}
+
+/* ---------- v237. MÊME BOUTON PARTOUT (Imen, 28/11/2026 : « le bouton des premières pages n'est pas comme à l'intérieur ») ----------
+   « Commencer » (#start a la classe ghost) et les boutons secondaires bordeaux n'avaient pas le reflet brillant
+   (`.btn.ghost::before{display:none}`) : ils paraissaient mats à côté de « Appeler Diva ». Même bouton bombé et brillant partout. */
+#splash .spbot #start,#splash #ecoute,.btn.ghost,.lb,.zf-u-b,.gr-man,.an-r,.zf-big.alt{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--dd-bouton-bordeaux)!important;color:#FFF8F0!important;border:1.5px solid #4F1220!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(40,6,14,.35),0 2px 0 #3E0C17,0 10px 22px -8px rgba(107,26,44,.55)!important}
+#splash .spbot #start::before,#splash #ecoute::before,.btn.ghost::before,.lb::before,.zf-u-b::before,.gr-man::before,.an-r::before,.zf-big.alt::before{
+  content:""!important;display:block!important;position:absolute;left:10%!important;right:10%!important;top:1px!important;height:min(46%,22px)!important;
+  border-radius:999px;filter:none!important;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.10) 80%,rgba(255,255,255,0) 100%)!important}
+/* Quand « Télécharger l'application » est affiché, « Continuer dans le navigateur » reste un simple lien (règle v212). */
+#splash:has(#install:not([hidden])) .spbot #start.ghost{background:none!important;border:0!important;box-shadow:none!important;color:var(--dd-bordeaux)!important}
+#splash:has(#install:not([hidden])) .spbot #start.ghost::before{display:none!important}
