@@ -1,5 +1,5 @@
 {
-  "maj": "2026-11-27",
+  "maj": "2026-11-29",
   "evenements": [
     {
       "debut": "2026-10-27",
@@ -71,42 +71,6 @@
       },
       "type": "design",
       "lien": "https://qm.org.qa/en/calendar/threading-the-ceremony/",
-      "pays": "QA"
-    },
-    {
-      "pays": "BH",
-      "debut": "2026-11-24",
-      "fin": "2026-11-28",
-      "lieu": "Exhibition World Bahrain",
-      "titre": {
-        "fr": "Jewellery Arabia 2026",
-        "en": "Jewellery Arabia 2026",
-        "ar": "معرض الجواهر العربية ٢٠٢٦"
-      },
-      "desc": {
-        "fr": "Le grand salon de la joaillerie et des montres du Golfe, avec des créateurs du monde entier.",
-        "en": "The Gulf's major jewellery and watch show, with makers from around the world.",
-        "ar": "أكبر معرض للمجوهرات والساعات في الخليج، بمصممين من كل العالم."
-      },
-      "type": "bijoux",
-      "lien": "https://www.ice.it/it/area-clienti/eventi/dettaglio-evento/2026/@@/216"
-    },
-    {
-      "debut": "2026-11-28",
-      "fin": "2026-11-28",
-      "lieu": "Doha",
-      "titre": {
-        "fr": "Fashion Trust Arabia Awards 2026",
-        "en": "Fashion Trust Arabia Awards 2026",
-        "ar": "جوائز فاشن تراست أرابيا ٢٠٢٦"
-      },
-      "desc": {
-        "fr": "Les prix des jeunes créateurs arabes, avec les finalistes à Doha.",
-        "en": "Awards for young Arab designers, with the finalists in Doha.",
-        "ar": "جوائز المصممين العرب الشباب، والمتأهلين في الدوحة."
-      },
-      "type": "mode",
-      "lien": "https://emirateswoman.com/fashion-trust-arabia-unveils-the-finalists-for-its-2026-awards/",
       "pays": "QA"
     },
     {
