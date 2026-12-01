@@ -423,3 +423,7 @@ body.pg-home header #mid.brand{display:none!important}
 /* Quand « Télécharger l'application » est affiché, « Continuer dans le navigateur » reste un simple lien (règle v212). */
 #splash:has(#install:not([hidden])) .spbot #start.ghost{background:none!important;border:0!important;box-shadow:none!important;color:var(--dd-bordeaux)!important}
 #splash:has(#install:not([hidden])) .spbot #start.ghost::before{display:none!important}
+
+/* v239 (1er décembre 2026, Imen avec une capture de l'écran d'ouverture : « enleve logo ») : plus de monogramme « DD »
+   en haut de l'écran d'ouverture. Le nom « Diva DIVINA » et l'accroche restent. (Il était déjà caché dans l'en-tête des pages.) */
+#splash .sptop .ddmark{display:none!important}
