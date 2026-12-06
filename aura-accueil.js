@@ -168,7 +168,7 @@ function acRonds() {
      <em>${manque ? `<span>À compléter :</span> <span>${esc(manque)}</span>` : "Ton jumeau est complet ✨"}</em></button>`;
   }
   const creer = twin ? `<button class="ac-rd ac-mini" data-go="tenues"><span class="ac-rd-i">${cintre}</span><b>Créer une tenue</b></button>`
-    : `<button class="ac-rd ac-tuile ac-creer" data-go="tenues"><span class="ac-creer-i">${cintre}</span><span class="ac-tt"><b>Créer une tenue</b><small>Avec tes vêtements</small></span></button>`;
+    : `<button class="ac-rd ac-tuile ac-creer" data-go="tenues"><img src="tenue-accueil.webp?v=1" alt="" loading="lazy" style="object-position:center 3%"><span class="ac-tt"><b>Créer une tenue</b><small>Avec tes vêtements</small></span></button>`;
   return `<nav class="ac-ronds ac9" aria-label="Au quotidien"><h2 class="ac-h">Au quotidien</h2>
   ${oc}
   ${garde}
