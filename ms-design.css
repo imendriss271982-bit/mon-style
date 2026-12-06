@@ -569,3 +569,24 @@ nav.dock [data-go="chat"]>svg,nav.dock [data-go="chat"] .dk-i{border-radius:50%}
 #splash .sptop .logo .my{font-size:clamp(44px,13vw,58px)!important}
 #splash .sp-tag{margin-top:14px!important}
 .hz-st::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1714' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z'/%3E%3C/svg%3E") center/22px no-repeat,var(--dd-bouton-champagne)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(201,164,100,.6)!important}
+
+/* v242 (6 décembre 2026, Imen : « adjust splash… بعدها باش تكتب إيميلك ترتيب كل شيء بيكون مرتب » + « حط صورتي في ديفا، والفوق… ما تحطش شيء هونيك ») :
+   1) PREMIERS PAS (prénom, email) dans le même esprit que l'écran d'ouverture : la marque DIVA en haut, tout centré,
+      le bouton juste sous le champ (plus perdu en bas de l'écran). `document.body.dataset.pg` = page affichée (posé dans render()).
+   2) ACCUEIL : la photo de Diva revient dans la rangée « Diva / Parle-moi » ; le mot de Diva en haut n'a plus de photo. */
+body[data-pg="a_nom"] #page,body[data-pg="a_mail"] #page{text-align:center;padding-top:clamp(28px,9vh,96px)!important}
+body[data-pg="a_nom"] #page::before,body[data-pg="a_mail"] #page::before{content:"DIVA";display:block;margin:0 0 28px;
+  font:400 30px/1 var(--dd-titre);letter-spacing:.24em;padding-inline-start:.24em;color:var(--dd-noir)}
+body[data-pg="a_nom"] #page .step,body[data-pg="a_mail"] #page .step{display:block;text-align:center;font-size:12px!important;letter-spacing:.16em;color:#5D534B!important}
+body[data-pg="a_nom"] #page h1,body[data-pg="a_mail"] #page h1{text-align:center;font-family:var(--dd-titre)!important;font-weight:400!important;font-size:clamp(28px,8vw,34px)!important;margin:10px 0 10px!important}
+body[data-pg="a_nom"] #page .sub,body[data-pg="a_mail"] #page .sub{text-align:center;max-width:320px;margin-inline:auto!important;color:#5D534B!important}
+body[data-pg="a_nom"] #page .field,body[data-pg="a_mail"] #page input{text-align:center;max-width:360px;margin-inline:auto!important;display:block;margin-top:22px!important}
+body[data-pg="a_mail"] #page p:not(.step):not(.sub){max-width:340px;margin-inline:auto}
+body[data-pg="a_nom"] footer,body[data-pg="a_mail"] footer{position:static!important;background:none!important;width:100%;box-sizing:border-box;align-self:center;max-width:408px;margin:0 auto;padding-top:14px!important}
+[dir="rtl"] body[data-pg="a_nom"] #page::before,[dir="rtl"] body[data-pg="a_mail"] #page::before{letter-spacing:.24em}
+/* Photo de Diva : seulement dans la rangée « Diva » */
+.hz .am-mot>img{display:none!important}
+.hz-st::before{background:url("aura-face.jpg?v=5") center 20%/cover!important;box-shadow:0 0 0 2px #FFFDF9,0 0 0 3px #C9A464!important}
+body[data-pg="a_nom"] #page,body[data-pg="a_mail"] #page{flex:0 0 auto!important}
+body[data-pg="a_nom"] #foot .btn,body[data-pg="a_mail"] #foot .btn{width:100%!important;max-width:360px;display:flex;margin-inline:auto}
+html body[data-pg="a_nom"] footer#foot button.btn,html body[data-pg="a_mail"] footer#foot button.btn{width:100%!important;max-width:360px!important;min-width:0!important;flex:none!important;margin-inline:auto!important;justify-content:center}

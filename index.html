@@ -1038,7 +1038,7 @@ body.talk #splash .tapaura{background:var(--accent);color:#fff;border-color:var(
 <script src="aura-silhouette.js?v=1"></script>
 <script src="zifafi-methode.js?v=4"></script>
 <script>
-const VERSION="241";
+const VERSION="242";
 // Bonjour de Diva : une seule fois par ouverture de l’app (gardé même si l’app se recharge pour une mise à jour).
 let HOME_HI=false;try{HOME_HI=sessionStorage.getItem("ms_hi")==="1"}catch(e){}
 function markHi(){HOME_HI=true;try{sessionStorage.setItem("ms_hi","1")}catch(e){}}
@@ -1999,7 +1999,7 @@ function render(sayIt){
  {const cur=DOCK_OF[S.page]||S.page;document.querySelectorAll("#dock button").forEach(b=>{if(b.dataset.go===cur)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
  const fl=S.flow,ix=fl?fl.indexOf(S.page):-1;
  $("#mid").className=ix>=0?"bar":"brand";$("#mid").innerHTML=ix>=0?`<i style="width:${(ix+1)/fl.length*100}%"></i>`:`<img class="ddmark" src="logo-dd.svg?v=1" alt="" aria-hidden="true" width="400" height="240"><span class="logo" role="img" aria-label="Diva Divina" data-noi18n><span class="my" aria-hidden="true">Diva</span><span class="st" aria-hidden="true">DIVINA</span></span>`;
- $("#back").hidden=p.dock||p.back===false;$("#hprof").hidden=S.page!=="home";document.body.classList.toggle("pg-home",S.page==="home");if(!p.dock)affStop();
+ $("#back").hidden=p.dock||p.back===false;$("#hprof").hidden=S.page!=="home";document.body.classList.toggle("pg-home",S.page==="home");document.body.dataset.pg=S.page;if(!p.dock)affStop();
  if(p.count)countUp(p.count);
  if(window.onPage)window.onPage(S.page);
  // Accueil : Diva dit bonjour une seule fois par ouverture de l’app, pas à chaque retour.
@@ -2685,7 +2685,7 @@ $("#start").addEventListener("click",()=>{window.SPOUT=true;window.SNDBLOCK=fals
 <script src="aura-matin.js?v=1"></script>
 <!-- v185 : système de design « Maison » (en dernier pour unifier tous les modules) -->
 <link rel="stylesheet" href="charte.css?v=4">
-<link rel="stylesheet" href="ms-design.css?v=14">
+<link rel="stylesheet" href="ms-design.css?v=15">
 <script src="ms-design.js?v=2"></script>
 <script type="module">
 let conv=null,busy=false,raf=0;
