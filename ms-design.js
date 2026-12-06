@@ -29,3 +29,14 @@
   s.className='ms-ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
   b.appendChild(s);setTimeout(function(){s.remove()},620)},{passive:true});
 })();
+
+/* v245 : bas réel du bloc logo de l'écran d'ouverture → --sp-bt (le bouton « Commencer » se pose dessous). */
+(function(){
+  function pose(){var sp=document.getElementById('splash');if(!sp)return;var t=sp.querySelector('.sptop');if(!t)return;
+    var a=sp.getBoundingClientRect(),m=0;
+    t.querySelectorAll('.logo,.sp-tag').forEach(function(e){var q=e.getBoundingClientRect();if(q.height&&q.bottom>m)m=q.bottom});
+    if(m)sp.style.setProperty('--sp-bt',(m-a.top)+'px')}
+  pose();addEventListener('resize',pose);addEventListener('load',pose);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pose);
+  setTimeout(pose,300);setTimeout(pose,1200);
+})();

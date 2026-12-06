@@ -679,3 +679,9 @@ html body[data-pg="a_nom"] footer#foot button.btn,html body[data-pg="a_mail"] fo
    ÉCRAN D'OUVERTURE : « Commencer » remonte, plus près du logo, à portée du pouce (plus collé en bas de l'écran). */
 #splash .spbot{padding-bottom:calc(var(--sab,0px) + clamp(90px,19svh,190px))!important}
 #splash .spbot:before{display:none!important}
+
+/* v245 (6 décembre 2026, Imen avec une capture : « ابدأ مش محطوطة بالجهة تحت على طول ديفا ديفينا… حطه تحته على طول ») :
+   ÉCRAN D'OUVERTURE : « Commencer » juste SOUS le logo et l'accroche (même bloc centré). `--sp-bt` = bas réel du logo,
+   mesuré par ms-design.js (repli : milieu de l'écran + 90 px). Remplace la position v244. */
+#splash .spbot{top:calc(var(--sp-bt,calc(50% + 90px)) + 36px)!important;bottom:auto!important;padding:0 24px!important}
+#splash .spbot .btn,#splash .spbot #start{max-width:360px}
