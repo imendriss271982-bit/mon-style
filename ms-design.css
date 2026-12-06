@@ -674,3 +674,8 @@ html body[data-pg="a_nom"] footer#foot button.btn,html body[data-pg="a_mail"] fo
 .hz .ac-oc9-t b{font-family:var(--dd-titre);font-weight:400;font-size:19px;color:#FFFDF9!important;margin:0!important}
 .hz .ac-oc9-t small{font-size:12px;color:#FFFDF9!important;line-height:1.3}
 .hz .ac-oc9::after{display:none!important}
+
+/* v244 (6 décembre 2026, Imen : « البوزيشن بتاع ابدأ… حبيتها فوق أكتر ») :
+   ÉCRAN D'OUVERTURE : « Commencer » remonte, plus près du logo, à portée du pouce (plus collé en bas de l'écran). */
+#splash .spbot{padding-bottom:calc(var(--sab,0px) + clamp(90px,19svh,190px))!important}
+#splash .spbot:before{display:none!important}
