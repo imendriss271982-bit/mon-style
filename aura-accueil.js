@@ -131,27 +131,42 @@ function acAnalyse(nd) {
 }
 function acHero() { const nd = acNd(); return nd < 3 ? acAnalyse(nd) : acJour(); }
 
-// v177 — 4. Trois raccourcis ronds.
+// v240 (design 8/10 validé par Imen le 6 décembre 2026) — « Au quotidien » : Outfit check et Ma garde-robe en grandes
+// cartes avec photo, puis Créer une tenue et Beauté en petits boutons. Mêmes classes .ac-rd et même ordre (o_photo, garde, tenues).
+const AC_PH = {
+  oc: "https://cdn.shopify.com/s/files/1/0436/0113/3728/files/victoria-bronze-jacquard-gala-gown.png?width=420",
+  gr: "https://cdn.shopify.com/s/files/1/0557/5547/2956/files/Catalina_White_Cotton_Poplin_Shirt_1.jpg?width=420",
+  ab: "https://cdn.shopify.com/s/files/1/0436/0113/3728/files/abyaramadanbaruniuaebrand21bl.jpg?width=300"
+};
 function acRonds() {
   let n = 0; try { n = grCount().tot; } catch (e) {}
-  const cam = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg>';
-  const armoire = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M9.5 11v2M14.5 11v2"/></svg>';
   const cintre = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .7-2 1.6v.4l8.5 6.2c.8.6.4 1.8-.6 1.8H4.1c-1 0-1.4-1.2-.6-1.8L12 10"/></svg>';
-  const r = (go, ic, t, sub) => `<button class="ac-rd" data-go="${go}"><span class="ac-rd-i">${ic}</span><b>${t}</b><small>${sub}</small></button>`;
-  return `<nav class="ac-ronds" aria-label="Raccourcis">
-  ${r("o_photo", cam, "Outfit check", "Chaque jour")}
-  ${r("garde", armoire, "Ma garde-robe", n ? n + " article" + (n > 1 ? "s" : "") : "À remplir")}
-  ${r("tenues", cintre, "Créer une tenue", "Avec tes vêtements")}
+  const rouge = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21V11h6v10M10 11V6l4-3v8"/></svg>';
+  const tuile = (go, ph, t, sub, pos) => `<button class="ac-rd ac-tuile" data-go="${go}"><img src="${ph}" alt="" loading="lazy" style="object-position:${pos}"><span class="ac-tt"><b>${t}</b><small>${sub}</small></span></button>`;
+  return `<nav class="ac-ronds" aria-label="Au quotidien"><h2 class="ac-h">Au quotidien</h2>
+  ${tuile("o_photo", AC_PH.oc, "Outfit check", "Note ton look", "50% 15%")}
+  ${tuile("garde", AC_PH.gr, "Ma garde-robe", n ? n + " article" + (n > 1 ? "s" : "") : "À remplir", "70% 30%")}
+  <button class="ac-rd ac-mini" data-go="tenues"><span class="ac-rd-i">${cintre}</span><b>Créer une tenue</b></button>
+  <button class="ac-mini" data-go="beaute"><span class="ac-rd-i">${rouge}</span><b>Beauté</b></button>
  </nav>`;
 }
 
+// v240 — « Choisi pour toi » : 3 pièces des maisons partenaires (Boutique), en bas de l'accueil.
+function acSel() {
+  if (typeof BARUNI === "undefined" || !Array.isArray(BARUNI) || !BARUNI.length) return "";
+  const img = r => (/^https?:/.test(r[5]) ? r[5] : (typeof PTN_IMG !== "undefined" ? PTN_IMG : "") + r[5]) + "?width=300";
+  const it = BARUNI.slice(0, 6).filter(r => r && r[1] && r[5]).slice(0, 3);
+  if (!it.length) return "";
+  return `<section class="ac-sel"><div class="ac-sel-h"><h2 class="ac-h">Choisi pour toi</h2><button class="ac-sel-all" data-go="boutique">Boutique ›</button></div>
+  <div class="ac-sel-l">${it.map(r => `<button class="ac-sel-c" data-go="boutique"><img src="${img(r)}" alt="" loading="lazy"><span data-noi18n>${esc(r[1].replace(/ (Dress|Gown|Kaftan|Abaya)$/, ""))}</span><small data-noi18n>${r[3]} $</small></button>`).join("")}</div></section>`;
+}
 
 // v179 (Imen : « العباية والإيفنت… العيد والغبقة وحاجات الخليج انشالت، وهو كثير مهم ») : la carte Abaya & occasions du Golfe revient, bien visible, juste sous les raccourcis.
 function acGolfe() {
   if (typeof P.golfe !== "function") return "";
   const lune = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>';
   return `<button class="ac-golfe" data-view="golfe"><span class="ac-golfe-i">${lune}</span>
-  <span class="ac-golfe-t"><small>Golfe</small><b>Abaya et occasions</b><em>Ton abaya, ta sheila et les codes des mariages, du Ramadan et de l’Aïd.</em></span><span class="hx-chev" aria-hidden="true">›</span></button>`;
+  <span class="ac-golfe-t"><small>Golfe</small><b>Abaya et occasions</b><em>Ton abaya, ta sheila et les codes des mariages, du Ramadan et de l’Aïd.</em></span><img class="ac-golfe-ph" src="${AC_PH.ab}" alt="" loading="lazy"></button>`;
 }
 // v177 — 5. Style Twin et Zifafi Wedding côte à côte (petites cartes).
 function acDuo() {
@@ -197,7 +212,8 @@ ${acHero()}` : `${acHero()}
     neuf.innerHTML += `
 ${acRonds()}
 ${acGolfe()}
-${acDuo()}`;
+${acDuo()}
+${acSel()}`;
     const place = neuf.content.querySelector(".ac-stp");
     if (st) place.replaceWith(st); else place.remove();
     hx.replaceChildren(...[top, ...avis].filter(Boolean), ...neuf.content.childNodes, ...(insp && acInspOuverte() ? [insp] : []));

@@ -9,6 +9,9 @@
    v3 (27/11/2026, maquette d'Imen) : le BORDEAUX revient comme couleur
    d'accent : logo DIVA, titre « Diva », boutons principaux, cœur, liens,
    onglet actif, rubans de soie.
+   v4 (06/12/2026, design 8/10 validé par Imen) : PLUS DE BORDEAUX. Boutons
+   en verre champagne (texte noir couture), or pour icônes et filets,
+   taupe pour le texte secondaire. Bloc « v240 » en fin de ms-design.css.
    ========================================================================== */
 :root{
   /* Les 5 couleurs */
@@ -25,6 +28,8 @@
   --dd-or-texte:#7A5B26;    /* texte doré, liens, sur-titres (lisible sur ivoire) */
   --dd-taupe:#5D534B;       /* texte secondaire */
   --dd-filet:rgba(154,118,56,.20);
+  /* v4 : bouton principal en verre champagne */
+  --dd-bouton-champagne:linear-gradient(180deg,#FBF3E2 0%,#EEDCB4 48%,#E0C48E 100%);
   /* Dégradés */
   --dd-bouton:linear-gradient(180deg,#D2B072 0%,#B08A4A 34%,#94713A 66%,#7C5D2D 100%);
   --dd-logo-or:linear-gradient(160deg,#F7E6AE 0%,#E0BC5E 38%,#C6993A 72%,#9A7023 100%);

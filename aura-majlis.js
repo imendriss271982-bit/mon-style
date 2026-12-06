@@ -320,8 +320,8 @@ function mjInviter() {
   if (!MJ.code) return "";
   const msg = tr("Rejoins mon Majlis sur Diva Divina 💛 On se montre nos tenues et on se donne nos avis :") + " " + mjLien();
   return `<section class="mj-inv"><h2>Invite une amie</h2><p class="sub">Elle ouvre ton lien, et vous êtes amies dans le Majlis.</p>
-   <div class="mj-inv-b"><a class="btn mj-wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>${navigator.share ? `<button class="btn" data-mjshare>Partager</button>` : ""}<button class="btn" data-mjcopy>Copier le lien</button></div>
-   <p class="mj-lien" dir="ltr" data-noi18n>${esc(mjLien())}</p></section>`;
+   <div class="mj-inv-b">${navigator.share ? `<button class="btn mj-inv1" data-mjshare>Inviter une amie</button><a class="mj-wa mj-inv2" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>` : `<a class="btn mj-wa mj-inv1" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Inviter une amie</a>`}<button class="link mj-inv2" data-mjcopy>Copier le lien</button></div></section>`;
+   // v240 (design 8/10) : un seul bouton principal ; WhatsApp et « Copier le lien » deviennent de petits liens, le lien brut n'est plus affiché.
 }
 function mjInvCarte() {
   if (!MJ.inv) return "";
@@ -543,6 +543,7 @@ function mjWipe() {
 .mj-vide{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0 18px;padding:22px 16px;border-radius:18px;background:#fff;text-align:center}.mj-vide>span{font-size:2rem}.mj-vide small{color:#6E6E6E}
 .mj-inv{margin:6px 0 10px;padding:16px;border-radius:18px;background:#fff;box-shadow:0 4px 18px rgba(140,109,53,.12)}.mj-inv h2{margin-top:0}
 .mj-inv-b{display:flex;flex-wrap:wrap;gap:8px}.mj-inv-b .btn{flex:1 1 120px;margin:0;text-decoration:none;text-align:center}
+.mj-inv-b .mj-inv1{flex:1 1 100%}.mj-inv-b .mj-inv2{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;font:inherit;font-size:14px;color:#5D534B;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mj-lien{margin:10px 0 0;font-size:.78rem;color:#6E6E6E;word-break:break-all;text-align:center}
 .mj-why{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:#6E6E6E}
 .mj-part{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff;border-inline-start:4px solid var(--accent)}.mj-part small{color:#6E6E6E}.mj-part .link{align-self:flex-start;padding:4px 0}

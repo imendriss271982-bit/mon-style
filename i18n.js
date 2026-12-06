@@ -3,6 +3,12 @@
    Le texte affiché à l'écran et la voix de Diva sont traduits automatiquement à partir de cette liste.
    Pour corriger une traduction : modifie simplement la 2e (anglais) ou la 3e (arabe) colonne. */
 const I18N_D=[
+// ——— v240 : design 8/10 (accueil, Majlis) ———
+["Au quotidien","Every day","كل يوم"],
+["Note ton look","Rate your look","قيّمي لوكچ"],
+["Choisi pour toi","Picked for you","مختارات لچ"],
+["Boutique ›","Shop ›","المتجر ›"],
+["Inviter une amie","Invite a friend","اعزمي صديقتچ"],
 // ——— v237 : le mot de Diva propose la tenue du jour ———
 ["Belle matinée {0} ☀️ Tu veux que je te prépare ta tenue du jour ?","Good morning {0} ☀️ Shall I put together your outfit for today?","صباحچ حلو {0} ☀️ تبين أنسّق لچ لبسچ اليوم؟"],
 ["Bel après-midi {0} ☀️ Tu veux que je te prépare ta tenue du jour ?","Good afternoon {0} ☀️ Shall I put together your outfit for today?","يومچ حلو {0} ☀️ تبين أنسّق لچ لبسچ اليوم؟"],
