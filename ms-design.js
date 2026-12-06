@@ -30,13 +30,21 @@
   b.appendChild(s);setTimeout(function(){s.remove()},620)},{passive:true});
 })();
 
-/* v245 : bas réel du bloc logo de l'écran d'ouverture → --sp-bt (le bouton « Commencer » se pose dessous). */
+/* v245 : bas réel du bloc logo de l'écran d'ouverture → --sp-bt (le bouton « Commencer » se pose dessous).
+   v250 : tout le groupe (logo + accroche + « Écouter Diva » + « Commencer ») est centré verticalement → --sp-dy. */
 (function(){
   function pose(){var sp=document.getElementById('splash');if(!sp)return;var t=sp.querySelector('.sptop');if(!t)return;
-    var a=sp.getBoundingClientRect(),m=0;
-    t.querySelectorAll('.logo,.sp-tag').forEach(function(e){var q=e.getBoundingClientRect();if(q.height&&q.bottom>m)m=q.bottom});
-    if(m)sp.style.setProperty('--sp-bt',(m-a.top)+'px')}
+    var b=sp.querySelector('.spbot');
+    sp.style.setProperty('--sp-dy','0px');
+    var a=sp.getBoundingClientRect(),m=0,h=1e9;
+    t.querySelectorAll('.logo,.sp-tag').forEach(function(e){var q=e.getBoundingClientRect();if(q.height){if(q.bottom>m)m=q.bottom;if(q.top<h)h=q.top}});
+    if(!m)return;
+    sp.style.setProperty('--sp-bt',(m-a.top)+'px');
+    var bh=b?b.getBoundingClientRect().height:0,bas=m+36+bh,dy=Math.round(a.top+a.height/2-(h+bas)/2);
+    sp.style.setProperty('--sp-dy',dy+'px')}
   pose();addEventListener('resize',pose);addEventListener('load',pose);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pose);
   setTimeout(pose,300);setTimeout(pose,1200);
+  var sp=document.getElementById('splash');
+  if(sp&&window.MutationObserver)new MutationObserver(function(){requestAnimationFrame(pose)}).observe(sp,{attributes:true,attributeFilter:['class'],subtree:true});
 })();

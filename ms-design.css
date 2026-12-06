@@ -686,3 +686,8 @@ html body[data-pg="a_nom"] footer#foot button.btn,html body[data-pg="a_mail"] fo
    mesuré par ms-design.js (repli : milieu de l'écran + 90 px). Remplace la position v244. */
 #splash .spbot{top:calc(var(--sp-bt,calc(50% + 90px)) + 36px)!important;bottom:auto!important;padding:0 24px!important}
 #splash .spbot .btn,#splash .spbot #start{max-width:360px}
+
+/* v250 (7 décembre 2026, Imen avec une capture : « Je trouve que c'est pas centré ») :
+   ÉCRAN D'OUVERTURE : le groupe entier (DIVA / DIVINA, accroche, « Écouter Diva », « Commencer ») est centré
+   verticalement dans l'écran (il était tiré vers le bas). `--sp-dy` mesuré par ms-design.js, même décalage pour le haut et le bas. */
+#splash .sptop,#splash .spbot{translate:0 var(--sp-dy,0px)}
