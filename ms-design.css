@@ -590,3 +590,87 @@ body[data-pg="a_nom"] footer,body[data-pg="a_mail"] footer{position:static!impor
 body[data-pg="a_nom"] #page,body[data-pg="a_mail"] #page{flex:0 0 auto!important}
 body[data-pg="a_nom"] #foot .btn,body[data-pg="a_mail"] #foot .btn{width:100%!important;max-width:360px;display:flex;margin-inline:auto}
 html body[data-pg="a_nom"] footer#foot button.btn,html body[data-pg="a_mail"] footer#foot button.btn{width:100%!important;max-width:360px!important;min-width:0!important;flex:none!important;margin-inline:auto!important;justify-content:center}
+
+/* ==========================================================================
+   v243 (6 décembre 2026, design « 9/10 » validé par Imen sur la maquette :
+   https://claude.ai/artifact/UPccV5y2dCDqUekqj38zSk#page-v9) — ACCUEIL :
+   1) Carte Diva = grande carte champagne, sa photo à droite (la SEULE de l'accueil), « En ligne 24h/24 »
+      avec un point vert qui pulse, bouton « Appeler Diva » en verre (texte visible) qui respire.
+   2) Mot de Diva : titre en Bodoni ; tenue prête → ses pièces en petit (.am-ph).
+   3) Au quotidien : Outfit check en carte large + compteur du jour (3 points) ; garde-robe + jumeau (anneau).
+   4) Tes occasions : Mariage et Abaya en grandes cartes photo avec voile sombre et titre blanc.
+   ========================================================================== */
+/* 1) Carte Diva */
+.hz .hz-st.ac-st{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between;gap:4px!important;
+  position:relative;overflow:hidden!important;min-height:172px!important;padding:20px 20px 20px!important;border-radius:24px!important;margin-top:14px!important;
+  background:linear-gradient(120deg,#F6EBD3 0%,#ECD9B2 60%,#DFC38C 100%)!important;border:1px solid rgba(201,164,100,.6)!important;
+  box-shadow:0 16px 36px -16px rgba(140,109,53,.4)!important}
+.hz .hz-st.ac-st::before{content:""!important;position:absolute!important;right:-4px;bottom:0;top:auto!important;left:auto!important;width:46%!important;height:100%!important;
+  border-radius:0!important;background:url("diva-carte.webp?v=1") no-repeat 50% 0/cover!important;box-shadow:none!important;z-index:0;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 22%)!important;mask:linear-gradient(90deg,transparent 0,#000 22%)!important}
+[dir="rtl"] .hz .hz-st.ac-st::before{right:auto!important;left:-4px!important;transform:scaleX(-1);-webkit-mask:linear-gradient(90deg,transparent 0,#000 22%)!important;mask:linear-gradient(90deg,transparent 0,#000 22%)!important}
+[dir="rtl"] .hz .hz-st.ac-st{background:linear-gradient(240deg,#F6EBD3 0%,#ECD9B2 60%,#DFC38C 100%)!important}
+.hz .hz-st.ac-st>*{position:relative;z-index:1;max-width:58%!important}
+.hz .ac-live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#4A4038}
+[dir="rtl"] .hz .ac-live{letter-spacing:0;font-size:13px}
+.hz .ac-live i{width:8px;height:8px;border-radius:50%;background:#5E8C5A;animation:acHalo 1.8s ease-out infinite}
+@keyframes acHalo{0%{box-shadow:0 0 0 0 rgba(94,140,90,.5)}100%{box-shadow:0 0 0 10px rgba(94,140,90,0)}}
+.hz .hz-st.ac-st>b{font-family:var(--dd-titre)!important;font-weight:400!important;font-size:28px!important;line-height:1.1!important;margin:2px 0 0!important}
+.hz .hz-st.ac-st>em{font-size:14px!important;color:#4A4038!important;margin:0 0 10px!important}
+.hz .hz-st.ac-st>.hz-call{width:auto!important;min-width:170px;min-height:48px!important;padding:0 20px!important;border-radius:999px!important;font-size:15px!important;gap:8px!important;
+  margin:0!important;align-self:flex-start!important;
+  background:linear-gradient(180deg,#FFFBF2 0%,#F7EBD0 50%,#EAD3A3 100%)!important}
+.hz .hz-st.ac-st>.hz-call svg{width:18px!important;height:18px!important}
+@media (prefers-reduced-motion:reduce){.hz .ac-live i{animation:none}}
+/* 2) Mot de Diva */
+.hz .am-mot.am-mt p span{font-size:20px}
+.hz .am-ph{display:flex;margin:12px 0 2px}
+.hz .am-ph>span{width:54px;height:66px;border-radius:12px;overflow:hidden;background:#F6F0E4;border:2px solid #FFFDF9;display:flex;align-items:center;justify-content:center;font-style:normal}
+.hz .am-ph>span+span{margin-inline-start:-12px}
+.hz .am-ph img{width:100%;height:100%;object-fit:cover}
+.hz .am-ph svg{max-width:70%;max-height:70%}
+/* 3) Au quotidien */
+.hz .ac9 .ac-ocj{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;padding:14px!important;border-radius:22px;
+  background:rgba(255,253,249,.9)!important;border:1px solid rgba(201,164,100,.42)!important;box-shadow:0 14px 34px -16px rgba(140,109,53,.3);text-align:start!important}
+.hz .ac-ocj-i{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--dd-bouton-champagne);border:1px solid rgba(201,164,100,.7);box-shadow:var(--v240-ombre)}
+.hz .ac-ocj-i svg{width:24px;height:24px;fill:none;stroke:var(--dd-noir);stroke-width:1.4;stroke-linejoin:round}
+.hz .ac-ocj-t{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.hz .ac-ocj-t b{font-family:var(--dd-titre);font-weight:400;font-size:20px}
+.hz .ac-ocj-t small{font-size:13px;color:#5D534B}
+.hz .ac-ocj-n{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px}
+.hz .ac-ocj-p{display:flex;gap:4px}
+.hz .ac-ocj-p i{width:8px;height:8px;border-radius:50%;border:1px solid #C9A464;box-sizing:border-box}
+.hz .ac-ocj-p i.on{background:#C9A464}
+.hz .ac-ocj-n small{font-size:11px;color:#5D534B}
+.hz .ac-twin{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px;border-radius:22px;background:rgba(255,253,249,.9);
+  border:1px solid rgba(201,164,100,.4);box-shadow:0 10px 26px -14px rgba(140,109,53,.3);font:inherit;color:var(--dd-noir);text-align:start;cursor:pointer;min-height:44px}
+.hz .ac-twin-h{display:flex;flex-direction:column;gap:2px}
+.hz .ac-twin-h small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#5D534B}
+[dir="rtl"] .hz .ac-twin-h small{letter-spacing:0}
+.hz .ac-twin-h b{font-family:var(--dd-titre);font-weight:400;font-size:17px;line-height:1.2}
+.hz .ac-twin-r{align-self:center;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#C9A464 calc(var(--p)*1%),rgba(201,164,100,.18) 0)}
+.hz .ac-twin-r>span{width:70px;height:70px;border-radius:50%;background:#FFFDF9;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hz .ac-twin-r b{font-family:var(--dd-titre);font-weight:400;font-size:21px;line-height:1}
+.hz .ac-twin-r small{font-size:10px;color:#5D534B}
+.hz .ac-twin em{font-style:normal;font-size:12px;color:#5D534B;text-align:center;line-height:1.35}
+.hz .ac-creer{justify-content:space-between}
+.hz .ac-creer-i{display:grid;place-items:center;height:124px;background:linear-gradient(140deg,#F6EBD3,#E9D6AE)}
+.hz .ac-creer-i svg{width:44px;height:44px;fill:none;stroke:#8C6D35;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.hz .ac9 .ac-mini small{display:none}
+.hz .ac9 .ac-mini.ac-large{grid-column:1/-1;justify-content:flex-start;padding:0 16px!important}
+.hz .ac9 .ac-mini.ac-large small{display:inline;font-size:13px;color:#5D534B}
+.hz .ac9 .ac-mini.ac-large small::before{content:"· "}
+/* 4) Tes occasions */
+.hz .ac-occ{margin-top:22px}
+.hz .ac-occ .ac-h{margin:0 4px 10px!important}
+.hz .ac-occ-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0!important}
+.hz .ac-occ-g.solo{grid-template-columns:1fr}
+.hz .ac-oc9{position:relative!important;display:block!important;height:156px;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden;border-radius:22px!important;
+  border:1px solid rgba(201,164,100,.5)!important;background:#E9D6AE!important;box-shadow:0 12px 28px -14px rgba(28,23,20,.35)!important;cursor:pointer;text-align:start;font:inherit}
+.hz .ac-oc9 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hz .ac-oc9-v{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,23,20,.72) 0%,rgba(28,23,20,0) 62%)}
+.hz .ac-oc9-t{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:2px;color:#FFFDF9}
+.hz .ac-oc9-t b{font-family:var(--dd-titre);font-weight:400;font-size:19px;color:#FFFDF9!important;margin:0!important}
+.hz .ac-oc9-t small{font-size:12px;color:#FFFDF9!important;line-height:1.3}
+.hz .ac-oc9::after{display:none!important}

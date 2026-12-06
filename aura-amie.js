@@ -93,7 +93,10 @@ if (typeof P.home === "function") {
         : act === "chat" ? `<button type="button" class="am-go" data-go="chat">Écrire à Diva ›</button>`
         : act === "mt" ? `<button type="button" class="am-go" data-acgo>Oui, prépare-moi ma tenue ✨</button>`
         : act === "voir" ? `<button type="button" class="am-go" data-acgo>Voir ma tenue ›</button>` : "";
-      const mot = `<div class="am-mot${act === "mt" || act === "voir" ? " am-mt" : ""}"${act === "mt" || act === "voir" ? " data-acgo" : ""}><img src="aura-face.jpg?v=5" alt="" width="34" height="34"><p><span>${txt}</span>${bouton}</p></div>`;
+      // v243 (design 9/10) : quand la tenue du jour est prête, le mot de Diva montre ses pièces en petit.
+      let ph = "";
+      if (act === "voir") { try { const it = ((JR.look && JR.look.pieces) || []).map(id => GR.items.find(x => x.id === id)).filter(Boolean).slice(0, 3); if (it.length) ph = `<span class="am-ph">${it.map(x => `<span>${grImg(x)}</span>`).join("")}</span>`; } catch (e) {} }
+      const mot = `<div class="am-mot${act === "mt" || act === "voir" ? " am-mt" : ""}"${act === "mt" || act === "voir" ? " data-acgo" : ""}><img src="aura-face.jpg?v=5" alt="" width="34" height="34"><p><span>${txt}</span>${ph}${bouton}</p></div>`;
       // Juste sous la salutation et la météo, avant toutes les cartes.
       const t = document.createElement("template"); t.innerHTML = o.html;
       const top = t.content.querySelector(".hz-top");

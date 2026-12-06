@@ -3,6 +3,16 @@
    Le texte affiché à l'écran et la voix de Diva sont traduits automatiquement à partir de cette liste.
    Pour corriger une traduction : modifie simplement la 2e (anglais) ou la 3e (arabe) colonne. */
 const I18N_D=[
+// ——— v243 : design 9/10 (accueil) ———
+["En ligne 24h/24","Online 24/7","متصلة ٢٤ ساعة"],
+["Diva note ton look et le sublime","Diva rates your look and elevates it","ديفا تقيّم لوكچ وتطوّره"],
+["Ton jumeau","Your twin","توأمچ"],
+["complet","complete","مكتمل"],
+["À compléter :","To complete:","ناقص:"],
+["Ton jumeau est complet ✨","Your twin is complete ✨","توأمچ مكتمل ✨"],
+["Make-up selon ton visage","Make-up for your face","مكياج حسب وجهچ"],
+["Abaya et Golfe","Abaya & the Gulf","العباية والخليج"],
+["Aïd, ghabga, mariages","Eid, ghabga, weddings","العيد، الغبقة، الأعراس"],
 // ——— v240 : design 8/10 (accueil, Majlis) ———
 ["Au quotidien","Every day","كل يوم"],
 ["Note ton look","Rate your look","قيّمي لوكچ"],

@@ -9,13 +9,13 @@ const SHOTS=process.env.SHOTS||'';
  const open=async(st={},lang='fr')=>{await p.goto(URL);await p.evaluate(([st,lang])=>{localStorage.clear();localStorage.setItem('monstyle',JSON.stringify({nom:'imen',lang,later:true,res:st.res||{}}));
    if(st.gr)localStorage.setItem('monstyle_gr',JSON.stringify({items:st.gr,looks:[],saved:[]}));sessionStorage.setItem('ms_hi','1')},[st,lang]);
    await p.goto(URL);await p.waitForTimeout(1200);await p.evaluate(()=>{document.getElementById('splash')?.remove();S.hist=[];home()});await p.waitForTimeout(500)};
- const ordre=()=>p.evaluate(()=>{const hx=document.querySelector('#page .hx');const m=[['.hz-top','top'],['.ac-an','analyse'],['.ac-jour','jour'],['.hz-st','stylist'],['.ac-ronds','ronds'],['.ac-golfe','golfe'],['.ac-duo','duo'],['.ac-sel','sel'],['.hz-insp','insp']];
+ const ordre=()=>p.evaluate(()=>{const hx=document.querySelector('#page .hx');const m=[['.hz-top','top'],['.ac-an','analyse'],['.ac-jour','jour'],['.hz-st','stylist'],['.ac-ronds','ronds'],['.ac-occ','occ'],['.ac-sel','sel'],['.hz-insp','insp']];
    return [...hx.children].map(c=>{const f=m.find(([s])=>c.matches(s));return f?f[1]:c.className}).join(',')});
  const shot=async n=>{if(SHOTS)await p.screenshot({path:SHOTS+'/'+n+'.png',fullPage:true})};
 
  const RES={visage:{forme:'ovale'},corps:{forme:'Sablier',kibbe:'Soft Classic'},couleurs:{saison:'Hiver Profond'}};
  await open();
- okk(/^top,(am-mot,)?stylist,analyse,ronds,golfe,duo(,sel)?(,insp)?$/.test(await ordre()),'Nouvelle cliente : '+await ordre());
+ okk(/^top,(am-mot,)?stylist,analyse,ronds,occ(,sel)?(,insp)?$/.test(await ordre()),'Nouvelle cliente : '+await ordre());
  okk(await p.evaluate(()=>!!document.querySelector('.ac-an [data-onb]')&&document.querySelectorAll('.ac-an .hx-an-s li').length===3),'Grande carte = « Découvre ton style » en 3 étapes');
  okk(!(await p.evaluate(()=>!!document.querySelector('#page .hz-q,#page #hq'))),'Plus de recherche sur l’accueil');
  okk(await p.evaluate(()=>getComputedStyle(document.querySelector('header .lgbtn')).display==='none'),'Globe de langue caché sur l’accueil');
@@ -24,21 +24,23 @@ const SHOTS=process.env.SHOTS||'';
  okk(await p.evaluate(()=>!!document.querySelector('#dkmj')),'Onglet Majlis toujours dans la barre du bas');
  okk(await p.evaluate(()=>[...document.querySelectorAll('.ac-ronds .ac-rd')].map(x=>x.dataset.go).join(','))==='o_photo,garde,tenues','3 raccourcis : Outfit check, garde-robe, créer une tenue');
  okk(await p.evaluate(()=>getComputedStyle(document.querySelector('.hz-st .hz-call')).animationName==='acBeat'),'« Appeler Diva » bat comme un cœur');
- okk(await p.evaluate(()=>{const g=document.querySelector('.ac-duo');return g.classList.contains('solo')&&!g.querySelector('[data-view="twin"]')&&!!g.querySelector('[data-go="zf"]')}),'v219 Nouvelle cliente : Zifafi seul en pleine largeur, pas encore le jumeau à 0 %');
+ okk(await p.evaluate(()=>!document.querySelector('#page [data-view="twin"]')&&!!document.querySelector('.ac-occ [data-go="zf"]')&&!!document.querySelector('.ac-occ .ac-golfe')),'v243 Nouvelle cliente : Mariage + Abaya dans « Tes occasions », pas encore le jumeau à 0 %');
+ okk(await p.evaluate(()=>/en ligne/i.test(document.querySelector('.hz-st').innerText)&&getComputedStyle(document.querySelector('.hz-st'),'::before').backgroundImage.includes('diva-carte')),'v243 Grande carte Diva avec sa photo et « En ligne 24h/24 »');
+ okk(await p.evaluate(()=>document.querySelectorAll('.ac-ocj .ac-ocj-p i').length===3),'v243 Outfit check : compteur du jour (3 points)');
  okk(await p.evaluate(()=>[...document.querySelectorAll('#page button')].filter(b=>{const r=b.getBoundingClientRect();return r.width&&(r.height<44||r.width<44)}).length)===0,'Toutes les cibles tactiles ≥ 44 px');
  await shot('accueil-fr');
- for(const [sel,pg] of [['.hz-st','chat'],['.ac-rd[data-go="o_photo"]','o_photo'],['.ac-rd[data-go="garde"]','garde'],['.ac-rd[data-go="tenues"]','tenues'],['.ac-golfe','golfe'],['.ac-duo [data-go="zf"]','zf']]){
+ for(const [sel,pg] of [['.hz-st','chat'],['.ac-rd[data-go="o_photo"]','o_photo'],['.ac-rd[data-go="garde"]','garde'],['.ac-rd[data-go="tenues"]','tenues'],['.ac-golfe','golfe'],['.ac-occ [data-go="zf"]','zf']]){
   await p.evaluate(()=>{window.CALLED=1;S.hist=[];home()});await p.waitForTimeout(250);
   await p.evaluate(s=>document.querySelector(s).click(),sel);await p.waitForTimeout(350);
   okk(await p.evaluate(()=>S.page)===pg,sel+' → '+pg)}
  // Analyse finie : la grande carte devient « Ma tenue du jour »
  await open({res:RES});
- okk(/^top,(am-mot,)?jour,stylist,ronds,golfe,duo(,sel)?(,insp)?$/.test(await ordre()),'Analyse finie : '+await ordre());
+ okk(/^top,(am-mot,)?jour,stylist,ronds,occ(,sel)?(,insp)?$/.test(await ordre()),'Analyse finie : '+await ordre());
  await p.evaluate(()=>{S.hist=[];home()});await p.waitForTimeout(250);await p.evaluate(()=>document.querySelector('.ac-jour').click());await p.waitForTimeout(350);
  okk(await p.evaluate(()=>S.page)==='garde','v236 : .ac-jour → garde-robe');
  await p.evaluate(()=>{S.hist=[];home()});await p.waitForTimeout(250);
- okk(await p.evaluate(()=>{const g=document.querySelector('.ac-duo');return !g.classList.contains('solo')&&/Mon jumeau de style/.test(g.innerText)&&!!g.querySelector('[data-go="zf"]')}),'v219 Analyse finie : « Mon jumeau de style » + Zifafi côte à côte');
- await p.evaluate(()=>document.querySelector('.ac-duo [data-view="twin"]').click());await p.waitForTimeout(350);
+ okk(await p.evaluate(()=>{const t=document.querySelector('.ac-ronds .ac-twin');return !!t&&/Mon jumeau de style/.test(t.innerText)&&!!document.querySelector('.ac-occ [data-go="zf"]')}),'v243 Analyse finie : « Mon jumeau de style » à côté de la garde-robe, Mariage dans « Tes occasions »');
+ await p.evaluate(()=>document.querySelector('.ac-twin').click());await p.waitForTimeout(350);
  okk(await p.evaluate(()=>S.page)==='twin','.ac-duo twin → twin');
  await p.evaluate(()=>{S.hist=[];home()});await p.waitForTimeout(250);
  // Invitation du Majlis : la carte reste (elle n'apparaît que quand il y en a une)

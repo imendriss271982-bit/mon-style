@@ -13,7 +13,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'✓ ':'✗ ')+m);if(!c)fails++};
  await p.evaluate(()=>{localStorage.clear();localStorage.setItem('monstyle',JSON.stringify({nom:'Test',lang:'fr',later:true}))});
  await boot();
  ok(await p.$('.ac-golfe[data-view="golfe"]'),'Accueil : carte « Abaya et occasions »');
- ok(await p.evaluate(()=>{const c=document.querySelector('.ac-golfe'),r=document.querySelector('.ac-ronds');return c&&r&&r.nextElementSibling===c}),'Carte placée juste sous les 3 raccourcis ronds');
+ ok(await p.evaluate(()=>{const c=document.querySelector('.ac-golfe'),r=document.querySelector('.ac-ronds'),o=document.querySelector('.ac-occ');return c&&r&&o&&r.nextElementSibling===o&&o.contains(c)}),'v243 : carte Abaya dans « Tes occasions », juste sous « Au quotidien »');
  await p.click('.ac-golfe');await p.waitForTimeout(300);
  ok(await p.evaluate(()=>S.page==='golfe'&&/Fais ton analyse de silhouette/.test(document.body.innerText)&&!!document.querySelector('[data-mod="corps"]')),'Sans analyse : invitation à faire l’analyse');
  // Avec analyse : Poire, petite, visage Rond, saison connue

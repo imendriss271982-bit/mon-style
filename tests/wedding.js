@@ -25,7 +25,7 @@ const MS={nom:'Lina',lang:'fr',later:true,res:{corps:{forme:'X · Sablier',kibbe
  ok(!JSON.stringify(E.ZF_TIPS).match(/QAR|€|\$|obligatoire|interdit/),'Conseils : ni prix ni règle imposée');
  // ——— Entrée et tableau de bord ———
  let p=await open(390,MS);
- ok(await p.evaluate(()=>{const c=document.querySelector('.ac-zf');return !!c&&/Mariage/.test(c.innerText)&&/guidé par Diva/.test(c.innerText)}),'Accueil Diva Divina : entrée « Mariage » (v222) + sous-titre');
+ ok(await p.evaluate(()=>{const c=document.querySelector('.ac-zf');return !!c&&/Mariage/.test(c.innerText)&&/style de mariée/.test(c.innerText)}),'Accueil Diva Divina : entrée « Mariage » (v222) + sous-titre (v243)');
  await click(p,'.ac-zf[data-go="zf"]');
  let t=await txt(p);
  ok(/Mariage/.test(t)&&/Bienvenue,\s*Lina/.test(t),'Tableau de bord : titre et bienvenue avec le prénom');

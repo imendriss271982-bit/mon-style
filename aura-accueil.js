@@ -138,16 +138,43 @@ const AC_PH = {
   gr: "https://cdn.shopify.com/s/files/1/0557/5547/2956/files/Catalina_White_Cotton_Poplin_Shirt_1.jpg?width=420",
   ab: "https://cdn.shopify.com/s/files/1/0436/0113/3728/files/abyaramadanbaruniuaebrand21bl.jpg?width=300"
 };
+// v243 (design « 9/10 » validé par Imen le 6 décembre 2026) — « Au quotidien » :
+//  1) Outfit check en carte large avec le compteur du jour « 1 sur 3 » (promesse : 3 outfit checks par jour) ;
+//  2) Ma garde-robe (photo) + Mon jumeau de style (anneau de progression) côte à côte — avant l'analyse finie, « Créer une tenue » prend la place du jumeau ;
+//  3) petits boutons Créer une tenue / Beauté. Ordre des .ac-rd inchangé : o_photo, garde, tenues.
+function acOcJour() {
+  try {
+    const d = new Date(), l = typeof SV !== "undefined" && SV && Array.isArray(SV.l) ? SV.l : [];
+    return l.filter(x => x && x.k === "oc" && x.t && new Date(x.t).toDateString() === d.toDateString()).length;
+  } catch (e) { return 0; }
+}
+const AC_OC_MAX = 3;
 function acRonds() {
   let n = 0; try { n = grCount().tot; } catch (e) {}
   const cintre = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .7-2 1.6v.4l8.5 6.2c.8.6.4 1.8-.6 1.8H4.1c-1 0-1.4-1.2-.6-1.8L12 10"/></svg>';
   const rouge = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21V11h6v10M10 11V6l4-3v8"/></svg>';
-  const tuile = (go, ph, t, sub, pos) => `<button class="ac-rd ac-tuile" data-go="${go}"><img src="${ph}" alt="" loading="lazy" style="object-position:${pos}"><span class="ac-tt"><b>${t}</b><small>${sub}</small></span></button>`;
-  return `<nav class="ac-ronds" aria-label="Au quotidien"><h2 class="ac-h">Au quotidien</h2>
-  ${tuile("o_photo", AC_PH.oc, "Outfit check", "Note ton look", "50% 15%")}
-  ${tuile("garde", AC_PH.gr, "Ma garde-robe", n ? n + " article" + (n > 1 ? "s" : "") : "À remplir", "70% 30%")}
-  <button class="ac-rd ac-mini" data-go="tenues"><span class="ac-rd-i">${cintre}</span><b>Créer une tenue</b></button>
-  <button class="ac-mini" data-go="beaute"><span class="ac-rd-i">${rouge}</span><b>Beauté</b></button>
+  const cam = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  const fait = Math.min(acOcJour(), AC_OC_MAX);
+  const pts = Array.from({ length: AC_OC_MAX }, (_, i) => `<i class="${i < fait ? "on" : ""}"></i>`).join("");
+  const oc = `<button class="ac-rd ac-ocj" data-go="o_photo"><span class="ac-ocj-i">${cam}</span>
+   <span class="ac-ocj-t"><b>Outfit check</b><small>Diva note ton look et le sublime</small></span>
+   <span class="ac-ocj-n" aria-label="${fait} sur ${AC_OC_MAX} aujourd’hui"><span class="ac-ocj-p" aria-hidden="true">${pts}</span><small><span data-noi18n>${fait}</span> / <span data-noi18n>${AC_OC_MAX}</span></small></span></button>`;
+  const garde = `<button class="ac-rd ac-tuile" data-go="garde"><img src="${AC_PH.gr}" alt="" loading="lazy" style="object-position:70% 30%"><span class="ac-tt"><b>Ma garde-robe</b><small>${n ? n + " article" + (n > 1 ? "s" : "") : "À remplir"}</small></span></button>`;
+  let twin = "";
+  if (acNd() >= 3 && typeof twinPct === "function") {
+    let pct = 0, manque = ""; try { pct = twinPct(); const m = twinParts().find(x => !x.ok); manque = m ? m.t : ""; } catch (e) {}
+    twin = `<button class="ac-twin" data-view="twin" aria-label="Mon jumeau de style"><span class="ac-twin-h"><small>Ton jumeau</small><b>Mon jumeau de style</b></span>
+     <span class="ac-twin-r" style="--p:${pct}"><span><b data-noi18n>${pct}%</b><small>complet</small></span></span>
+     <em>${manque ? `<span>À compléter :</span> <span>${esc(manque)}</span>` : "Ton jumeau est complet ✨"}</em></button>`;
+  }
+  const creer = twin ? `<button class="ac-rd ac-mini" data-go="tenues"><span class="ac-rd-i">${cintre}</span><b>Créer une tenue</b></button>`
+    : `<button class="ac-rd ac-tuile ac-creer" data-go="tenues"><span class="ac-creer-i">${cintre}</span><span class="ac-tt"><b>Créer une tenue</b><small>Avec tes vêtements</small></span></button>`;
+  return `<nav class="ac-ronds ac9" aria-label="Au quotidien"><h2 class="ac-h">Au quotidien</h2>
+  ${oc}
+  ${garde}
+  ${twin || creer}
+  ${twin ? creer : ""}
+  <button class="ac-mini${twin ? "" : " ac-large"}" data-go="beaute"><span class="ac-rd-i">${rouge}</span><b>Beauté</b><small>Make-up selon ton visage</small></button>
  </nav>`;
 }
 
@@ -181,6 +208,19 @@ function acDuo() {
   return t2 || zf ? `<div class="ac-duo${t2 && zf ? "" : " solo"}">${t2}${zf}</div>` : "";
 }
 
+// v243 — « Tes occasions » : Mariage (Zifafi) et Abaya / Golfe en deux grandes cartes photo côte à côte.
+// Le jumeau de style est passé dans « Au quotidien ». Zifafi et le Golfe restent TOUJOURS visibles.
+function acOcc() {
+  const img = r => (/^https?:/.test(r[5]) ? r[5] : (typeof PTN_IMG !== "undefined" ? PTN_IMG : "") + r[5]) + "?width=420";
+  let mar = "";
+  try { const r = (typeof BARUNI !== "undefined" && Array.isArray(BARUNI)) ? (BARUNI.find(x => /^Zaina/.test(x[1])) || BARUNI.find(x => x && x[5])) : null; mar = r ? img(r) : ""; } catch (e) {}
+  const carte = (attr, cls, ph, pos, t, sub) => `<button class="ac-oc9 ${cls}" ${attr}>${ph ? `<img src="${ph}" alt="" loading="lazy" style="object-position:${pos}">` : ""}<span class="ac-oc9-v" aria-hidden="true"></span><span class="ac-oc9-t"><b>${t}</b><small>${sub}</small></span></button>`;
+  const zf = typeof zfHomeCards === "function" ? carte('data-go="zf"', "ac-duo-c ac-zf", mar, "center 20%", typeof ZFNH === "function" ? ZFNH() : "Mariage", "Ton style de mariée") : "";
+  const gf = typeof P.golfe === "function" ? carte('data-view="golfe"', "ac-golfe", AC_PH.ab, "center 12%", "Abaya et Golfe", "Aïd, ghabga, mariages") : "";
+  if (!zf && !gf) return "";
+  return `<section class="ac-occ"><h2 class="ac-h">Tes occasions</h2><div class="ac-duo ac-occ-g${zf && gf ? "" : " solo"}">${zf}${gf}</div></section>`;
+}
+
 if (typeof P.home === "function") {
   const acHomeAvant = P.home;
   P.home = (...a) => {
@@ -196,7 +236,13 @@ if (typeof P.home === "function") {
     // (Le Majlis met ses cartes avant tout l'accueil, hors de .hx : on les cherche dans toute la page.)
     const avis = [".sv-home", ".mj-invite", ".mj-msg", ".vf-home"].map(s => t.content.querySelector(s)).filter(Boolean);
     t.content.querySelectorAll(".mj-bar").forEach(x => x.remove());
-    if (st) st.classList.add("ac-st");
+    if (st) {
+      st.classList.add("ac-st");
+      // v243 : grande carte Diva (la seule photo d'elle sur l'accueil) avec « En ligne 24h/24 ».
+      const sm = st.querySelector(":scope > small");
+      if (sm) sm.outerHTML = `<span class="ac-live"><i aria-hidden="true"></i><span>En ligne 24h/24</span></span>`;
+      const em = st.querySelector(":scope > em"); if (em) em.textContent = "Ta styliste personnelle";
+    }
     const q = top && top.querySelector(".hz-hi > p");
     if (q) { const m = acMeteoHaut(); if (m) q.outerHTML = m; else q.remove(); }
     if (top) top.querySelectorAll(".hz-q").forEach(x => x.remove());
@@ -211,8 +257,7 @@ ${acHero()}` : `${acHero()}
 <span class="ac-stp"></span>`;
     neuf.innerHTML += `
 ${acRonds()}
-${acGolfe()}
-${acDuo()}
+${acOcc()}
 ${acSel()}`;
     const place = neuf.content.querySelector(".ac-stp");
     if (st) place.replaceWith(st); else place.remove();
