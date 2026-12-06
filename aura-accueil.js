@@ -213,10 +213,10 @@ function acDuo() {
 function acOcc() {
   const img = r => (/^https?:/.test(r[5]) ? r[5] : (typeof PTN_IMG !== "undefined" ? PTN_IMG : "") + r[5]) + "?width=420";
   // v246 (Imen, 6 décembre 2026 : « حطها في الأيقونة… مش عاجبتني الصورة ») : SA photo de mariée sur la carte Mariage.
-  let mar = "mariee-accueil.webp?v=1";
+  let mar = "mariee-accueil.webp?v=2"; // v247 : nouvelle photo 3:4 envoyée par Imen
   if (!mar) try { const r = (typeof BARUNI !== "undefined" && Array.isArray(BARUNI)) ? (BARUNI.find(x => /^Zaina/.test(x[1])) || BARUNI.find(x => x && x[5])) : null; mar = r ? img(r) : ""; } catch (e) {}
   const carte = (attr, cls, ph, pos, t, sub) => `<button class="ac-oc9 ${cls}" ${attr}>${ph ? `<img src="${ph}" alt="" loading="lazy" style="object-position:${pos}">` : ""}<span class="ac-oc9-v" aria-hidden="true"></span><span class="ac-oc9-t"><b>${t}</b><small>${sub}</small></span></button>`;
-  const zf = typeof zfHomeCards === "function" ? carte('data-go="zf"', "ac-duo-c ac-zf", mar, "center 14%", typeof ZFNH === "function" ? ZFNH() : "Mariage", "Ton style de mariée") : "";
+  const zf = typeof zfHomeCards === "function" ? carte('data-go="zf"', "ac-duo-c ac-zf", mar, "center top", typeof ZFNH === "function" ? ZFNH() : "Mariage", "Ton style de mariée") : "";
   const gf = typeof P.golfe === "function" ? carte('data-view="golfe"', "ac-golfe", AC_PH.ab, "center 12%", "Abaya et Golfe", "Aïd, ghabga, mariages") : "";
   if (!zf && !gf) return "";
   return `<section class="ac-occ"><h2 class="ac-h">Tes occasions</h2><div class="ac-duo ac-occ-g${zf && gf ? "" : " solo"}">${zf}${gf}</div></section>`;

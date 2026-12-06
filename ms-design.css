@@ -666,7 +666,7 @@ html body[data-pg="a_nom"] footer#foot button.btn,html body[data-pg="a_mail"] fo
 .hz .ac-occ .ac-h{margin:0 4px 10px!important}
 .hz .ac-occ-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0!important}
 .hz .ac-occ-g.solo{grid-template-columns:1fr}
-.hz .ac-oc9{position:relative!important;display:block!important;height:156px;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden;border-radius:22px!important;
+.hz .ac-oc9{position:relative!important;display:block!important;height:auto;aspect-ratio:3/4;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden;border-radius:22px!important;
   border:1px solid rgba(201,164,100,.5)!important;background:#E9D6AE!important;box-shadow:0 12px 28px -14px rgba(28,23,20,.35)!important;cursor:pointer;text-align:start;font:inherit}
 .hz .ac-oc9 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hz .ac-oc9-v{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,23,20,.72) 0%,rgba(28,23,20,0) 62%)}
@@ -674,6 +674,7 @@ html body[data-pg="a_nom"] footer#foot button.btn,html body[data-pg="a_mail"] fo
 .hz .ac-oc9-t b{font-family:var(--dd-titre);font-weight:400;font-size:19px;color:#FFFDF9!important;margin:0!important}
 .hz .ac-oc9-t small{font-size:12px;color:#FFFDF9!important;line-height:1.3}
 .hz .ac-oc9::after{display:none!important}
+.hz .ac-occ-g.solo .ac-oc9{aspect-ratio:16/10} /* v247 : une seule carte en pleine largeur reste basse */
 
 /* v244 (6 décembre 2026, Imen : « البوزيشن بتاع ابدأ… حبيتها فوق أكتر ») :
    ÉCRAN D'OUVERTURE : « Commencer » remonte, plus près du logo, à portée du pouce (plus collé en bas de l'écran). */
