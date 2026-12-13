@@ -1644,7 +1644,7 @@ const I18N_D=[
 ["249 QAR / an","249 QAR / year","249 ريال / سنة"],
 ["toutes les analyses, Outfit check, beauté, 20 min avec Diva","all analyses, Outfit check, beauty, 20 min with Diva","كل التحاليل، تقييم اللوك، الجمال، 20 دقيقة مع ديفا"],
 ["tout l’Essentiel + 60 min avec Diva + garde-robe complète","everything in Essential + 60 min with Diva + full wardrobe","كل الأساسية + 60 دقيقة مع ديفا + الخزانة كاملة"],
-["l’Essentiel pour toute l’année, 2 mois offerts","Essential for the whole year, 2 months free","الأساسية لسنة كاملة، شهرين هدية"],
+["l’Essentiel pour toute l’année, presque moitié prix","Essential for the whole year, almost half price","الأساسية لسنة كاملة، تقريبًا بنص السعر"],
 ["49 QAR · ta palette complète à garder","49 QAR · your full palette to keep","49 ريال · ألوانچ كاملة تحتفظين فيها"],
 ["99 QAR · mariage, soirée, entretien","99 QAR · wedding, evening, interview","99 ريال · عرس، حفلة، مقابلة"],
 ["300 QAR · un vrai rendez-vous de stylisme","300 QAR · a real styling appointment","300 ريال · موعد ستايلنغ حقيقي"],
