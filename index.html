@@ -1038,7 +1038,7 @@ body.talk #splash .tapaura{background:var(--accent);color:#fff;border-color:var(
 <script src="aura-silhouette.js?v=1"></script>
 <script src="zifafi-methode.js?v=4"></script>
 <script>
-const VERSION="252";
+const VERSION="253";
 // Bonjour de Diva : une seule fois par ouverture de l’app (gardé même si l’app se recharge pour une mise à jour).
 let HOME_HI=false;try{HOME_HI=sessionStorage.getItem("ms_hi")==="1"}catch(e){}
 function markHi(){HOME_HI=true;try{sessionStorage.setItem("ms_hi","1")}catch(e){}}
@@ -1095,7 +1095,7 @@ const SHOPCUT={"Sablier":["robe portefeuille","pantalon taille haute","chemisier
    Le pays est deviné au premier lancement (fuseau horaire du téléphone) et se change dans le profil. */
 const PAYS={
  QA:{n:"Qatar",v:"Doha",cur:"QAR",p:{base:49,vip:99,annuel:299,pdf:49,occasion:99,seance:300}},
- SA:{n:"Arabie saoudite",v:"Riyad",cur:"SAR",p:{base:49,vip:99,annuel:299,pdf:49,occasion:99,seance:300}},
+ SA:{n:"Arabie saoudite",v:"Riyad",cur:"SAR",p:{base:39,vip:79,annuel:249,pdf:49,occasion:99,seance:300}},
  AE:{n:"Émirats arabes unis",v:"Dubaï",cur:"AED",p:{base:49,vip:99,annuel:299,pdf:49,occasion:99,seance:300}},
  KW:{n:"Koweït",v:"Koweït",cur:"KWD",p:{base:4.2,vip:8.4,annuel:25,pdf:4,occasion:8.5,seance:25}},
  BH:{n:"Bahreïn",v:"Manama",cur:"BHD",p:{base:4.9,vip:9.9,annuel:29,pdf:4.9,occasion:9.9,seance:29}},
