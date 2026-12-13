@@ -1,5 +1,5 @@
 {
-  "maj": "2026-11-29",
+  "maj": "2026-12-13",
   "evenements": [
     {
       "debut": "2026-10-27",
@@ -71,6 +71,24 @@
       },
       "type": "design",
       "lien": "https://qm.org.qa/en/calendar/threading-the-ceremony/",
+      "pays": "QA"
+    },
+    {
+      "debut": "2026-11-26",
+      "fin": "2026-12-26",
+      "lieu": "M7, Msheireb",
+      "titre": {
+        "fr": "Bridal Treasures : trousseaux de mariée ottomans",
+        "en": "Bridal Treasures: Ottoman and Anatolian Trousseaus",
+        "ar": "كنوز العروس: جهاز العرايس العثماني"
+      },
+      "desc": {
+        "fr": "129 robes de mariée, tissus et bijoux des traditions ottomanes et anatoliennes.",
+        "en": "129 bridal garments, textiles and jewellery from Ottoman and Anatolian traditions.",
+        "ar": "١٢٩ قطعة من لبس العرايس والأقمشة والمجوهرات من التقاليد العثمانية والأناضولية."
+      },
+      "type": "mode",
+      "lien": "https://www.qatar-tribune.com/article/266429/nation/m7-opens-exhibition-exploring-ottoman-and-anatolian-bridal-traditions",
       "pays": "QA"
     },
     {
