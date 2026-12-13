@@ -1038,7 +1038,7 @@ body.talk #splash .tapaura{background:var(--accent);color:#fff;border-color:var(
 <script src="aura-silhouette.js?v=1"></script>
 <script src="zifafi-methode.js?v=4"></script>
 <script>
-const VERSION="250";
+const VERSION="251";
 // Bonjour de Diva : une seule fois par ouverture de l’app (gardé même si l’app se recharge pour une mise à jour).
 let HOME_HI=false;try{HOME_HI=sessionStorage.getItem("ms_hi")==="1"}catch(e){}
 function markHi(){HOME_HI=true;try{sessionStorage.setItem("ms_hi","1")}catch(e){}}
@@ -1094,12 +1094,12 @@ const SHOPCUT={"Sablier":["robe portefeuille","pantalon taille haute","chemisier
 /* Pays du Golfe : nom, monnaie et prix des formules dans la monnaie locale.
    Le pays est deviné au premier lancement (fuseau horaire du téléphone) et se change dans le profil. */
 const PAYS={
- QA:{n:"Qatar",v:"Doha",cur:"QAR",p:{base:49,vip:79,annuel:490,pdf:49,occasion:99,seance:300}},
- SA:{n:"Arabie saoudite",v:"Riyad",cur:"SAR",p:{base:49,vip:79,annuel:490,pdf:49,occasion:99,seance:300}},
- AE:{n:"Émirats arabes unis",v:"Dubaï",cur:"AED",p:{base:49,vip:79,annuel:490,pdf:49,occasion:99,seance:300}},
- KW:{n:"Koweït",v:"Koweït",cur:"KWD",p:{base:4.2,vip:6.9,annuel:42,pdf:4,occasion:8.5,seance:25}},
- BH:{n:"Bahreïn",v:"Manama",cur:"BHD",p:{base:4.9,vip:7.9,annuel:49,pdf:4.9,occasion:9.9,seance:29}},
- OM:{n:"Oman",v:"Mascate",cur:"OMR",p:{base:4.9,vip:7.9,annuel:49,pdf:4.9,occasion:9.9,seance:29}}};
+ QA:{n:"Qatar",v:"Doha",cur:"QAR",p:{base:49,vip:99,annuel:490,pdf:49,occasion:99,seance:300}},
+ SA:{n:"Arabie saoudite",v:"Riyad",cur:"SAR",p:{base:49,vip:99,annuel:490,pdf:49,occasion:99,seance:300}},
+ AE:{n:"Émirats arabes unis",v:"Dubaï",cur:"AED",p:{base:49,vip:99,annuel:490,pdf:49,occasion:99,seance:300}},
+ KW:{n:"Koweït",v:"Koweït",cur:"KWD",p:{base:4.2,vip:8.4,annuel:42,pdf:4,occasion:8.5,seance:25}},
+ BH:{n:"Bahreïn",v:"Manama",cur:"BHD",p:{base:4.9,vip:9.9,annuel:49,pdf:4.9,occasion:9.9,seance:29}},
+ OM:{n:"Oman",v:"Mascate",cur:"OMR",p:{base:4.9,vip:9.9,annuel:49,pdf:4.9,occasion:9.9,seance:29}}};
 const TZPAYS={"Asia/Qatar":"QA","Asia/Riyadh":"SA","Asia/Dubai":"AE","Asia/Kuwait":"KW","Asia/Bahrain":"BH","Asia/Muscat":"OM"};
 function pays(){if(!PAYS[S.pays]){let g="";try{for(const l of (navigator.languages||[navigator.language])){const m=String(l||"").toUpperCase().match(/[-_]([A-Z]{2})\b/);if(m&&PAYS[m[1]]){g=m[1];break}}}catch(e){}if(!g){let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}g=TZPAYS[z]||"QA"}S.pays=g}return S.pays}
 // Prénom avec majuscule (nermine → Nermine, marie-claire → Marie-Claire) ; l’arabe ne change pas.
@@ -1659,7 +1659,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-acam],[dat
  if(t.hasAttribute("data-acamf")){ACAM.face=ACAM.face==="user"?"environment":"user";acamStart()}});
 // ===== Formules Diva Divina (modèle du rapport) =====
 // Essai gratuit : 1 analyse du visage complète + 1 minute avec Diva par mois + 3 messages écrits.
-// Base 29 QAR / mois, VIP 79 QAR / mois, Annuel 249 QAR / an. Le paiement arrive avec la version Google Play ;
+// v251 : Essentiel 49 QAR / mois, VIP 99 QAR / mois (choix d’Imen, 17/11/2026), Annuel 490 QAR / an (à confirmer). Le paiement arrive avec la version Google Play ;
 // en attendant, un code testeuse débloque le VIP pour la famille et les testeuses.
 const PLANS={essai:{nom:"Essai gratuit",min:1,msg:3},base:{nom:"Diva Divina Essentiel",min:20,msg:200},annuel:{nom:"Diva Divina Annuel",min:20,msg:200},vip:{nom:"Diva Divina VIP",min:60,msg:500}};
 // GRATUIT=true : tout est ouvert et illimité pendant la phase de test (pas d’abonnement, pas de limite). Mettre false pour remettre les formules.
