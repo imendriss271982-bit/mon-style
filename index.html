@@ -1038,7 +1038,7 @@ body.talk #splash .tapaura{background:var(--accent);color:#fff;border-color:var(
 <script src="aura-silhouette.js?v=1"></script>
 <script src="zifafi-methode.js?v=4"></script>
 <script>
-const VERSION="254";
+const VERSION="255";
 // Bonjour de Diva : une seule fois par ouverture de l’app (gardé même si l’app se recharge pour une mise à jour).
 let HOME_HI=false;try{HOME_HI=sessionStorage.getItem("ms_hi")==="1"}catch(e){}
 function markHi(){HOME_HI=true;try{sessionStorage.setItem("ms_hi","1")}catch(e){}}
@@ -2104,7 +2104,9 @@ async function runMod(k){const [key,pr,f,msg]=RUNS[k];const sm=await getSample()
  const done=r=>{S.res[key]=r;save();if(key==="visage"&&!premium()){PLAN.vfree=1;planSave()}S.busy=false;if(S.page===k)next()},fail=m=>{S.busy=false;S.err=m;if(S.page===k){render(false);say(m)}};
  if(!sm){if(key==="couleurs")return done(Q);return fail("L’analyse par photo n’est pas disponible ici.")}
  const rid=++S.rid;say(msg);
- try{const col=key==="couleurs"&&window.COULEUR?await COULEUR.preparer(S.file[f]):null;if(rid!==S.rid)return;
+ try{const pre=window.viteResultat&&key!=="couleurs"?await viteResultat(key,S.file[f]):null;if(rid!==S.rid)return;
+  if(pre){if(pre.erreur)return fail(pre.erreur);return done(pre)}
+  const col=key==="couleurs"&&window.COULEUR?await (window.viteColPrep?viteColPrep(S.file[f]):COULEUR.preparer(S.file[f])):null;if(rid!==S.rid)return;
   const p=key==="visage"?await prepVisage(S.file[f]):key==="corps"?await prepCorps(S.file[f]):key==="couleurs"?PR_COUL(col):pr();if(rid!==S.rid)return;if(p&&p.erreur)return fail(p.erreur);
   let r=await sm.json(p,{images:[col&&col.img||S.file[f]]});if(r&&!r.erreur&&key==="couleurs")r.wb=!!(col&&col.wb);if(rid!==S.rid)return;if(key==="visage")r=fixVisage(r);if(key==="corps")r=fixCorps(r);
   if(key==="couleurs")r=r&&!r.erreur&&SEASONS[r.saison]?r:{...Q,quiz:1,sous_ton:(r&&r.sous_ton)||""};
@@ -2677,6 +2679,7 @@ $("#start").addEventListener("click",()=>{window.SPOUT=true;window.SNDBLOCK=fals
 <script src="aura-souvenirs.js?v=2"></script>
 <script src="aura-remplir.js?v=2"></script>
 <script src="aura-garde-cam.js?v=1"></script>
+<script src="aura-vite.js?v=1"></script>
 <script src="partenaires-data.js?v=1"></script>
 <script src="shirtco-data.js?v=1"></script>
 <script src="elvorique-data.js?v=1"></script>

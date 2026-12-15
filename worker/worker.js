@@ -7,6 +7,8 @@ const ALLOWED = ["https://imendriss271982-bit.github.io"];
 // Site vitrine (mystyle.divadivina.app) : seulement la liste d'attente (/liste/…), jamais l'IA.
 const SITE = ["https://mystyle.divadivina.app"];
 let GOOD_MODEL = "";
+// v255 (vitesse) : réflexion « minimal » pour les analyses (bien plus rapide) ; si un modèle ne la connaît pas, « low » puis sans réglage.
+let THINK = "minimal";
 let GOOD_IMG = "";
 // Limite de demandes par adresse IP (par instance du Worker, au mieux) : l'en-tête Origin peut être imité
 // hors navigateur, cette limite évite qu'un robot épuise le crédit Gemini / ElevenLabs.
@@ -657,7 +659,9 @@ export default {
       // Réflexion courte : l'analyse arrive beaucoup plus vite.
       const gen = { responseMimeType: "application/json", temperature: 0.4 };
       const sys = { parts: [{ text: GUARD }] };
-      const fast = JSON.stringify({ system_instruction: sys, contents: [{ role: "user", parts }], generationConfig: { ...gen, thinkingConfig: { thinkingLevel: "low" } } });
+      const corps = lvl => JSON.stringify({ system_instruction: sys, contents: [{ role: "user", parts }], generationConfig: { ...gen, thinkingConfig: { thinkingLevel: lvl } } });
+      const fast = corps(THINK);
+      const low = THINK === "low" ? null : corps("low");
       const plain = JSON.stringify({ system_instruction: sys, contents: [{ role: "user", parts }], generationConfig: gen });
       const T0 = Date.now();
       const call = async (model, body) => {
@@ -674,6 +678,7 @@ export default {
         for (const model of list) {
           r = await call(model, fast);
           // Si ce modèle ne connaît pas le réglage de réflexion, on réessaie sans.
+          if (r.status === 400 && low) { r = await call(model, low); if (r.ok) THINK = "low"; }
           if (r.status === 400) r = await call(model, plain);
           // Modèle surchargé ou trop lent : on passe tout de suite au modèle suivant.
           if (r.status === 503 || r.status === 500 || r.status === 504) continue;
@@ -683,11 +688,11 @@ export default {
       };
       if (GOOD_MODEL) models.unshift(GOOD_MODEL);
       // v182 (vitesse) : demande « couverte ». On interroge le 1er modèle ; s'il n'a pas répondu après HEDGE_MS
-      // (8 s par défaut, variable Cloudflare HEDGE_MS) ou s'il échoue, on lance aussitôt le 2e modèle en parallèle
+      // (6 s par défaut depuis v255, variable Cloudflare HEDGE_MS) ou s'il échoue, on lance aussitôt le 2e modèle en parallèle
       // et on garde la 1re bonne réponse (l'autre est annulée). Avant, un modèle lent faisait attendre 28 s de plus.
       const uniq = [...new Set(models)];
       const hedge = async (m1, m2) => {
-        const HEDGE = Math.max(1500, parseInt(env.HEDGE_MS, 10) || 8000), ctl = [new AbortController(), new AbortController()];
+        const HEDGE = Math.max(1500, parseInt(env.HEDGE_MS, 10) || 6000), ctl = [new AbortController(), new AbortController()];
         const one = (m, i) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
           { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": KEY }, body: fast, signal: AbortSignal.any([ctl[i].signal, AbortSignal.timeout(28000)]) })
           .then(res => res.ok ? { m, r: res } : Promise.reject(res.status));
