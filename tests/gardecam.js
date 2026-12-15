@@ -1,0 +1,30 @@
+// Test v254 : « Photographier » de la garde-robe ouvre la caméra DANS l'app ; chaque photo est rangée (grAdd).
+// Lancer : python3 -m http.server 8765, puis : node tests/gardecam.js
+const {chromium}=require('playwright');const URL=process.env.URL||'http://localhost:8765/';
+let fails=0;const ok=(c,m)=>{console.log((c?'✓ ':'✗ ')+m);if(!c)fails++};
+(async()=>{const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
+ const ctx=await b.newContext({viewport:{width:390,height:844},permissions:['camera']});const p=await ctx.newPage();const errs=[];
+ p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(URL);
+ await p.evaluate(()=>{localStorage.clear();localStorage.setItem('monstyle',JSON.stringify({nom:'Test',lang:'fr',later:true,email:'t@t.fr'}));localStorage.setItem('monstyle_gguide','3')});
+ await p.goto(URL);await p.waitForTimeout(900);
+ await p.evaluate(()=>{document.getElementById('splash')?.remove();go('garde');
+  SAMPLE={json:async()=>({pieces:[{box_2d:[100,100,900,900],rot:0,categorie:'robe',type:'Robe longue',nom:'Robe noire',couleur:'Noir',hex:'#111111'}]})}});
+ await p.waitForTimeout(300);
+ const lab=await p.$('label.rm-main');ok(lab,'Bouton « Photographier » présent');
+ await lab.click();await p.waitForTimeout(1500);
+ ok(await p.$('#cam.gcam'),'La caméra s’ouvre DANS l’app (pas l’appareil du téléphone)');
+ ok(await p.evaluate(()=>{const v=document.getElementById('camv');return v&&v.videoWidth>0}),'Image de la caméra reçue');
+ await p.click('#cam [data-gcgo]');await p.waitForTimeout(2500);
+ ok(await p.evaluate(()=>GR.items.length)===1,'Photo 1 rangée dans la garde-robe');
+ ok(await p.evaluate(()=>GR.items[0].cat)==='robe','Pièce rangée à sa place (robe)');
+ ok(await p.isVisible('#cam [data-gcok]'),'Bouton « Terminé » visible');
+ await p.click('#cam [data-gcgo]');await p.waitForTimeout(2500);
+ ok(await p.evaluate(()=>GR.items.length)===2,'Photo 2 rangée (plusieurs à la suite)');
+ await p.click('#cam [data-gcok]');await p.waitForTimeout(400);
+ ok(!(await p.$('#cam')),'Caméra fermée');
+ ok(await p.evaluate(()=>S.page)==='garde','Retour sur la garde-robe');
+ ok(await p.$$eval('.gr-grid .gr-it',e=>e.length)>=2,'Pièces affichées dans « Mes articles »');
+ ok(await p.evaluate(()=>window.GR_ADD_N)===0,'Aucun rangement en cours à la fin');
+ ok(!errs.length,'Aucune erreur JS '+errs.join(' | '));
+ await b.close();console.log(fails?'\n'+fails+' problème(s)':'\nTout est bon');process.exit(fails?1:0)})();

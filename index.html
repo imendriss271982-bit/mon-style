@@ -1030,7 +1030,7 @@ body.talk #splash .tapaura{background:var(--accent);color:#fff;border-color:var(
 </nav>
 </div>
 <script src="zifafi-i18n.js?v=6"></script>
-<script src="i18n.js?v=72"></script>
+<script src="i18n.js?v=73"></script>
 <script src="aura-methode.js?v=4"></script>
 <script src="aura-mesure.js?v=3"></script>
 <script src="aura-couleur.js?v=2"></script>
@@ -1038,7 +1038,7 @@ body.talk #splash .tapaura{background:var(--accent);color:#fff;border-color:var(
 <script src="aura-silhouette.js?v=1"></script>
 <script src="zifafi-methode.js?v=4"></script>
 <script>
-const VERSION="253";
+const VERSION="254";
 // Bonjour de Diva : une seule fois par ouverture de l’app (gardé même si l’app se recharge pour une mise à jour).
 let HOME_HI=false;try{HOME_HI=sessionStorage.getItem("ms_hi")==="1"}catch(e){}
 function markHi(){HOME_HI=true;try{sessionStorage.setItem("ms_hi","1")}catch(e){}}
@@ -2385,7 +2385,7 @@ render(false);
 function checkUpdate(){(window.MS_BUILD?fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===window.MS_BUILD)throw 0}):Promise.resolve()).then(()=>fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/const VERSION="([^"]+)"/);if(!m||m[1]===VERSION)return;
  try{if(sessionStorage.getItem("maj")===m[1])return;sessionStorage.setItem("maj",m[1])}catch(e){}
  if(document.getElementById("splash")&&(window.GREETED||window.CALLED)){try{sessionStorage.removeItem("maj")}catch(e){}return}
- if(!S.busy&&!/_run$/.test(S.page))location.replace(location.pathname+"?v="+m[1])}).catch(()=>{})}
+ if(!S.busy&&!window.GR_ADD_N&&!document.getElementById("cam")&&!/_run$/.test(S.page))location.replace(location.pathname+"?v="+m[1])}).catch(()=>{})}
 checkUpdate();document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
 // Accueil de Diva : présentation, prénom, puis le style.
 const INTRO=[["Salut, je suis ta personal stylist.","aura-1",1]];
@@ -2676,6 +2676,7 @@ $("#start").addEventListener("click",()=>{window.SPOUT=true;window.SNDBLOCK=fals
 <script src="aura-compte.js?v=5"></script>
 <script src="aura-souvenirs.js?v=2"></script>
 <script src="aura-remplir.js?v=2"></script>
+<script src="aura-garde-cam.js?v=1"></script>
 <script src="partenaires-data.js?v=1"></script>
 <script src="shirtco-data.js?v=1"></script>
 <script src="elvorique-data.js?v=1"></script>

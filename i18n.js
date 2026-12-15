@@ -3,6 +3,12 @@
    Le texte affiché à l'écran et la voix de Diva sont traduits automatiquement à partir de cette liste.
    Pour corriger une traduction : modifie simplement la 2e (anglais) ou la 3e (arabe) colonne. */
 const I18N_D=[
+// ——— v254 : caméra de la garde-robe dans l'app ———
+["Pose tes pièces à plat sur un fond blanc, puis touche le bouton.","Lay your pieces flat on a white background, then tap the button.","حطي قطعچ على خلفية بيضاء، وبعدين اضغطي الزر."],
+["✓ {0} photo(s) envoyée(s) à Diva : elle range tes pièces","✓ {0} photo(s) sent to Diva: she's sorting your pieces","✓ {0} صورة وصلت لديفا: قاعدة ترتّب قطعچ"],
+["Encore une ? Change de pièces et touche le bouton.","Another one? Change the pieces and tap the button.","وحدة ثانية؟ غيّري القطع واضغطي الزر."],
+["Terminé ✓","Done ✓","خلصت ✓"],
+["La caméra démarre… réessaie dans une seconde.","The camera is starting… try again in a second.","الكاميرا قاعدة تشتغل… جربي بعد ثانية."],
 // ——— v243 : design 9/10 (accueil) ———
 ["En ligne 24h/24","Online 24/7","متصلة ٢٤ ساعة"],
 ["Diva note ton look et le sublime","Diva rates your look and elevates it","ديفا تقيّم لوكچ وتطوّره"],
